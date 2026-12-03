@@ -11,7 +11,7 @@
 - Kelime dersi: İngilizce telaffuz, köken parçaları, anlam hikâyesi, kullanım kalıpları, bağlantılı kelimeler ve kişisel cümle çalışması
 - Aşamalı sesli anlatım: her bölüm ortaya çıktıkça seslendirilir; önceki metinler kaybolmaz. Tüm metin de istenildiği zaman gösterilebilir.
 
-Türkçe anlatım, Piper Antalia modeliyle GitHub Actions sırasında önceden üretilir; Latince için eSpeak NG Latin sesi kullanılır. İngilizce telaffuz cihazın ücretsiz Web Speech API sesleriyle yapılır. Anlatım hızı ve İngilizce sesi seçilebilir. Latince telaffuz yaklaşık bir rekonstrüksiyondur. Cümle notları ve ilerleme tarayıcıda yerel olarak saklanır; sunucuya gönderilmez.
+Türkçe anlatım GitHub Actions sırasında önceden üretilir. Azure Speech F0 kaynağı hazır olduğunda Ahmet Neural kullanılır; erişim bilgileri tanımlanana kadar önceki Türkçe anlatıcı (Piper Antalia) korunur. Latince terimler yalnız yazıyla ve yaklaşık Türkçe okunuşlarıyla gösterilir, seslendirilmez. İngilizce telaffuz Web Speech API sesleriyle yapılır. Anlatım hızı ve İngilizce sesi seçilebilir. Cümle notları ve ilerleme tarayıcıda yerel olarak saklanır; sunucuya gönderilmez.
 
 ## Çalıştırma
 
@@ -35,4 +35,9 @@ Yeni bir kök eklemek için `data.js` içindeki `families` dizisine aynı veri y
 
 ## Ses kaynakları / atıf
 
-Türkçe ses yapaydır. Antalia (Patientdesk.ai), [Antalia Turkish single-speaker scripted speech corpus](https://huggingface.co/datasets/cloud0day3/antalia-voice-corpus) (CC BY 4.0); [ozgurguler/piper-tr-antalia-medium](https://huggingface.co/ozgurguler/piper-tr-antalia-medium), CC BY 4.0. Eğitim verisi 24 kHz'den 22.05 kHz'e dönüştürülmüş, metinler trnorm ile normalleştirilmiş, uyuşmayan kayıtlar çıkarılmıştır. Model, Bryce Beattie'nin MIT lisanslı Piper LJ medium checkpoint'inden ince ayarlıdır (LJ Speech, Keith Ito ve Linda Johnson, public domain). Bu uygulamada ders anlatımları sentezlenir ve MP3'e dönüştürülür; gerçek kişi kaydı veya kişi taklidi değildir. Latince motor: eSpeak NG. Kaynaklar: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Piper](https://github.com/OHF-Voice/piper1-gpl), [eSpeak NG](https://github.com/espeak-ng/espeak-ng).
+Türkçe ses yapaydır. Antalia (Patientdesk.ai), [Antalia Turkish single-speaker scripted speech corpus](https://huggingface.co/datasets/cloud0day3/antalia-voice-corpus) (CC BY 4.0); [ozgurguler/piper-tr-antalia-medium](https://huggingface.co/ozgurguler/piper-tr-antalia-medium), CC BY 4.0. Eğitim verisi 24 kHz'den 22.05 kHz'e dönüştürülmüş, metinler trnorm ile normalleştirilmiş, uyuşmayan kayıtlar çıkarılmıştır. Model, Bryce Beattie'nin MIT lisanslı Piper LJ medium checkpoint'inden ince ayarlıdır (LJ Speech, Keith Ito ve Linda Johnson, public domain). Bu uygulamada ders anlatımları sentezlenir ve MP3'e dönüştürülür; gerçek kişi kaydı veya kişi taklidi değildir. Kaynaklar: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Piper](https://github.com/OHF-Voice/piper1-gpl).
+
+
+## Ahmet Neural (Azure Speech F0)
+
+Azure portalında yalnız ücretsiz **F0** Speech kaynağı oluştur. GitHub Actions repository secrets altında `AZURE_SPEECH_KEY` ve `AZURE_SPEECH_REGION` değerlerini tanımla. Workflow'u yeniden çalıştır. Anahtar hiçbir zaman yayımlanan dosyalara konmaz. Üretilen sesler sonraki yayınlarda cache üzerinden yeniden kullanılır. Bir çalıştırmada 50.000 karakter sınırı uygulanır; Azure kaynağının F0 olduğundan emin olun. [Azure Speech fiyatlandırması](https://azure.microsoft.com/en-us/pricing/details/speech/).

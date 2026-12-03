@@ -27,8 +27,6 @@ for entry in entries:
                     spoken = text
                 with wave.open(str(wav), "wb") as handle:
                     voice.synthesize_wav(spoken, handle)
-            elif lang == "la":
-                subprocess.run(["espeak-ng", "-v", "la", "-s", "115", "-w", str(wav), text], check=True)
             else:
                 raise ValueError(f"Unexpected audio language: {lang}")
             subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav),
@@ -36,5 +34,8 @@ for entry in entries:
     manifest[key] = f"audio/{filename}"
     if target.stat().st_size < 128:
         raise ValueError(f"Invalid audio: {key}")
-(ROOT / "audio-manifest.js").write_text("const preparedAudio = " + json.dumps(manifest, ensure_ascii=False) + ";\n", encoding="utf-8")
+for file in OUT.glob('*.mp3'):
+    if f'audio/{file.name}' not in manifest.values():
+        file.unlink()
+(ROOT / "audio-manifest.js").write_text("const preparedNarrator = 'Antalya';\nconst preparedAudio = " + json.dumps(manifest, ensure_ascii=False) + ";\n", encoding="utf-8")
 print(f"Generated/validated {len(manifest)} prepared audio segments.")
