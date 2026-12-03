@@ -2,7 +2,7 @@
 
 İngilizce kelimeleri ortak kökleri, anlam hikâyeleri ve doğal kullanım kalıpları üzerinden öğrenmek için etkileşimli, sesli bir uygulama.
 
-**Canlı uygulama:** https://bzydnli.github.io/etymology-based-vocabulary-learning/
+**Canlı uygulama:** https://bzydnli.github.io/WordRootsLab/
 
 ## Öğrenme akışı
 
@@ -11,11 +11,11 @@
 - Kelime dersi: İngilizce telaffuz, köken parçaları, anlam hikâyesi, kullanım kalıpları, bağlantılı kelimeler ve kişisel cümle çalışması
 - Aşamalı sesli anlatım: her bölüm ortaya çıktıkça seslendirilir; önceki metinler kaybolmaz. Tüm metin de istenildiği zaman gösterilebilir.
 
-Seslendirme Web Speech API üzerinden cihazın ücretsiz seslerini kullanır. Türkçe anlatıcı, İngilizce telaffuz ve hız seçilebilir. Latince telaffuz yaklaşıktır. Cümle notları ve ilerleme tarayıcıda yerel olarak saklanır; sunucuya gönderilmez.
+Türkçe anlatım, Piper Antalia modeliyle GitHub Actions sırasında önceden üretilir; Latince için eSpeak NG Latin sesi kullanılır. İngilizce telaffuz cihazın ücretsiz Web Speech API sesleriyle yapılır. Anlatım hızı ve İngilizce sesi seçilebilir. Latince telaffuz yaklaşık bir rekonstrüksiyondur. Cümle notları ve ilerleme tarayıcıda yerel olarak saklanır; sunucuya gönderilmez.
 
 ## Çalıştırma
 
-Herhangi bir paket veya API anahtarı gerekmez. Yerel geliştirme için:
+Canlı uygulamada herhangi bir API anahtarı gerekmez. Yerel ses dosyalarını üretmek için GitHub Actions'taki ses üretim adımlarını kullan. Yerel geliştirme için:
 
 ```sh
 python -m http.server 8000
@@ -32,3 +32,7 @@ Tarayıcıda http://localhost:8000 adresini aç.
 - `.github/workflows/deploy-pages.yml`: GitHub Pages otomatik yayınlama
 
 Yeni bir kök eklemek için `data.js` içindeki `families` dizisine aynı veri yapısında (benzersiz id, isim, Latince köken, anlam, tarihçe, kelimeler, diğer türevler ve çalışma metinleri) yeni bir öğe ekle. Her kelimeye benzersiz id, yön, telaffuz, köken, tam açıklama, kullanım kalıpları ve bağlantılı terimleri gir. Ana sayfa, arama, kök haritası, menüler ve ders ekranları otomatik oluşturulur. `main` branch'ine yapılan her commit GitHub Actions ile yayınlanır.
+
+## Ses kaynakları / atıf
+
+Türkçe ses yapaydır. Antalia (Patientdesk.ai), [Antalia Turkish single-speaker scripted speech corpus](https://huggingface.co/datasets/cloud0day3/antalia-voice-corpus) (CC BY 4.0); [ozgurguler/piper-tr-antalia-medium](https://huggingface.co/ozgurguler/piper-tr-antalia-medium), CC BY 4.0. Eğitim verisi 24 kHz'den 22.05 kHz'e dönüştürülmüş, metinler trnorm ile normalleştirilmiş, uyuşmayan kayıtlar çıkarılmıştır. Model, Bryce Beattie'nin MIT lisanslı Piper LJ medium checkpoint'inden ince ayarlıdır (LJ Speech, Keith Ito ve Linda Johnson, public domain). Bu uygulamada ders anlatımları sentezlenir ve MP3'e dönüştürülür; gerçek kişi kaydı veya kişi taklidi değildir. Latince motor: eSpeak NG. Kaynaklar: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Piper](https://github.com/OHF-Voice/piper1-gpl), [eSpeak NG](https://github.com/espeak-ng/espeak-ng).

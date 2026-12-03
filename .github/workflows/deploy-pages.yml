@@ -23,6 +23,35 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html styles.css app.js data.js .nojekyll dist/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local speech tools
+        run: |
+          python -m pip install piper-tts trnorm
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg
+      - name: Cache speech model and rendered audio
+        uses: actions/cache@v4
+        with:
+          path: |
+            .voice
+            dist/audio
+          key: antalia-v1-${{ hashFiles('data.js', 'app.js', 'scripts/generate-audio.py', 'scripts/export-audio.cjs') }}
+          restore-keys: antalia-v1-
+      - name: Download Antalia model
+        run: |
+          mkdir -p .voice
+          base="https://huggingface.co/ozgurguler/piper-tr-antalia-medium/resolve/22b2a016887632416c2a5fb2de515c3957077e47"
+          for file in tr_TR-antalia-medium.onnx tr_TR-antalia-medium.onnx.json; do
+            if [ ! -s ".voice/$file" ]; then
+              curl --fail --location --retry 3 "$base/$file" -o ".voice/$file"
+            fi
+          done
+      - name: Generate and validate narration
+        run: |
+          node scripts/export-audio.cjs audio-input.json
+          python scripts/generate-audio.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true
