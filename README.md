@@ -1,33 +1,34 @@
-# Kök — Etimoloji Playground
+# WordRoots Lab — Etimoloji Playground
 
-İngilizce kelimeleri ortak kökleri ve anlam hikâyeleri üzerinden öğrenmek için kişisel, sesli bir mikro ders uygulaması.
+İngilizce kelimeleri ortak kökleri, anlam hikâyeleri ve doğal kullanım kalıpları üzerinden öğrenmek için etkileşimli, sesli bir uygulama.
+
+**Canlı uygulama:** https://bzydnli.github.io/etymology-based-vocabulary-learning/
+
+## Öğrenme akışı
+
+- Kök kütüphanesi: kökleri ve kelimeleri arama, kelime ailelerini keşfetme
+- Kök dersi: bağlantı haritası, Latince köken, tarihsel açıklama, anlam ve diğer türevler
+- Kelime dersi: İngilizce telaffuz, köken parçaları, anlam hikâyesi, kullanım kalıpları, bağlantılı kelimeler ve kişisel cümle çalışması
+- Aşamalı sesli anlatım: her bölüm ortaya çıktıkça seslendirilir; önceki metinler kaybolmaz. Tüm metin de istenildiği zaman gösterilebilir.
+
+Seslendirme Web Speech API üzerinden cihazın ücretsiz seslerini kullanır. Türkçe anlatıcı, İngilizce telaffuz ve hız seçilebilir. Latince telaffuz yaklaşıktır. Cümle notları ve ilerleme tarayıcıda yerel olarak saklanır; sunucuya gönderilmez.
 
 ## Çalıştırma
 
-Projeyi klonladıktan sonra `index.html` dosyasını tarayıcıda aç. Alternatif olarak yerel sunucu başlat:
+Herhangi bir paket veya API anahtarı gerekmez. Yerel geliştirme için:
 
 ```sh
 python -m http.server 8000
 ```
 
-Tarayıcıda `http://localhost:8000` adresine git.
+Tarayıcıda http://localhost:8000 adresini aç.
 
-## Özellikler
+## Yapı
 
-- SPEC / SPECT kök ailesi ve beş günlük ders
-- Türkçe anlatım, İngilizce telaffuz ve kullanım kalıpları
-- Otomatik veya elle ekran geçişi
-- Ses hızı ayarı ve tekrar dinleme
-- Cümle notları ve ders konumunun cihazda saklanması
-- Mobil uyumlu tasarım
+- `index.html`: Ana sayfa iskeleti ve ses ayarları
+- `styles.css`: Mobil uyumlu tasarım sistemi
+- `app.js`: Hash tabanlı sayfa yönlendirme, dinamik ders üretimi, ses ve ilerleme yönetimi
+- `data.js`: Kök aileleri, kelimeler, tam ders metinleri ve kullanım kalıpları
+- `.github/workflows/deploy-pages.yml`: GitHub Pages otomatik yayınlama
 
-Seslendirme tarayıcının Web Speech API özelliğini kullanır. Kullanılabilir sesler cihaz ve tarayıcıya göre değişir; Latince telaffuz yaklaşık olarak üretilir. Notlar tarayıcıda yerel olarak saklanır.
-
-## Dosyalar
-
-- `index.html`: Uygulamanın HTML yapısı
-- `styles.css`: Görsel tasarım
-- `app.js`: Ekran akışı, seslendirme ve yerel kayıt
-- `data.js`: Birinci haftanın ders içeriği
-
-Yeni kök aileleri ve haftalık dersler ileride veri yapısı genişletilerek eklenebilir. Proje harici bir servis, API anahtarı veya paket kurulumu gerektirmez.
+Yeni bir kök eklemek için `data.js` içindeki `families` dizisine aynı veri yapısında (benzersiz id, isim, Latince köken, anlam, tarihçe, kelimeler, diğer türevler ve çalışma metinleri) yeni bir öğe ekle. Her kelimeye benzersiz id, yön, telaffuz, köken, tam açıklama, kullanım kalıpları ve bağlantılı terimleri gir. Ana sayfa, arama, kök haritası, menüler ve ders ekranları otomatik oluşturulur. `main` branch'ine yapılan her commit GitHub Actions ile yayınlanır.

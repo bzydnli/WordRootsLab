@@ -1,3 +1,23 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Kök · Etimoloji dersleri</title><meta name="description" content="Kelimeleri kökleriyle, sesli ve adım adım öğren."><link rel="stylesheet" href="styles.css"></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">⌘</span> Kök.</div><div class="sub">Kelimelerin ardındaki düşünce</div><div class="week">01 / SPEC · SPECT</div><nav class="nav" id="nav"></nav><div class="sidebar-foot">Bir haftada bir kök, beş kelime.<br>Ezberlemek yerine bağlantıyı keşfet.</div></aside><main><div class="mobile"><div class="brand"><span class="brand-mark">⌘</span>Kök.</div><select id="mobileNav" aria-label="Ders seç"></select></div><div class="top"><div class="eyebrow" id="lessonTitle"></div><div class="counter" id="counter"></div></div><div class="progress"><div class="bar" id="bar"></div></div><section class="lesson" id="lesson" aria-live="polite"></section><div class="controls"><button class="btn" id="prev">← Önceki</button><div class="audio"><button class="btn" id="play">▶ Sesli başlat</button><button class="btn" id="auto" aria-pressed="false">Otomatik: kapalı</button><select id="speed" aria-label="Ses hızı"><option value=".8">0.8×</option><option value=".95" selected>0.95×</option><option value="1.1">1.1×</option></select></div><button class="btn primary" id="next">Sonraki →</button></div><div class="foot"><span id="audioMsg" class="audio-msg">Seslendirme cihazının seslerini kullanır.</span><span>← → Klavye ile de ilerle</span></div></main></div>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="İngilizce kelimelerin köklerini keşfet, sesli derslerle anlamı öğren ve kendi cümlelerini kur.">
+<title>WordRoots Lab · Etimoloji Playground</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#/" aria-label="WordRoots Lab ana sayfa"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 26V9M16 16L7 7M16 16L25 7M16 21L7 17M16 21L25 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="7" cy="7" r="2" fill="currentColor"/><circle cx="25" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="9" r="2" fill="currentColor"/></svg></span><span><strong>WordRoots<span class="brand-accent"> Lab</span></strong><small>keşfet · anla · ifade et</small></span></a>
+<nav class="topnav" aria-label="Ana menü"><a href="#/" id="navHome">Ana sayfa</a><a href="#/library" id="navLibrary">Kök kütüphanesi</a><button class="settings-btn" id="openSettings" aria-label="Ses ayarları" title="Ses ayarları">⚙ <span>Ses ayarları</span></button></nav>
+</header>
+<main id="app"></main>
+<footer class="footer"><span>WordRoots Lab</span><span>Bir kelimenin arkasındaki düşünceyi keşfet.</span><span>Etimoloji · Sesli öğrenme</span></footer>
+<dialog id="settings"><form method="dialog"><div class="dialog-head"><div><span class="label">SES AYARLARI</span><h2>Anlatıcını seç</h2></div><button class="icon-btn" value="close" aria-label="Kapat">×</button></div><p>Seslendirme tarayıcının ücretsiz, cihazda kullanılabilir seslerini kullanır. İngilizce ve Türkçe sesleri ayrı seçebilirsin; aynı cinsiyetteki sesleri seçmek daha tutarlı bir anlatım sağlar.</p><label class="setting-label" for="trVoice">Türkçe anlatıcı</label><div class="setting-row"><select id="trVoice"></select><button type="button" class="outline" id="testTr">Dinle</button></div><label class="setting-label" for="enVoice">İngilizce telaffuz</label><div class="setting-row"><select id="enVoice"></select><button type="button" class="outline" id="testEn">Dinle</button></div><label class="setting-label" for="rate">Anlatım hızı</label><select id="rate"><option value=".75">0.75×</option><option value=".85">0.85×</option><option value=".95">0.95×</option><option value="1">1×</option><option value="1.15">1.15×</option></select><p class="small-note">Latince sözcükler yaklaşık klasik telaffuzlarıyla, Türkçe anlatıcı üzerinden seslendirilir. API anahtarı veya ücretli bir servis yoktur.</p><button class="primary" value="close">Tamam</button></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
