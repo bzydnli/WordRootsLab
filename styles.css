@@ -380,3 +380,15 @@ dialog select{display:block;background:#f8f6ff;color:#333148;border:1px solid #d
 .root-map .node .direction{font-size:10px}
 [data-appearance="dark"] .chapter-tab.active span{color:var(--word-accent)}
 [data-appearance="dark"] .latin-inline b{color:var(--word-accent)}
+.personal-page{padding:55px 0 70px}
+.personal-card{max-width:660px;margin:0 auto;border-radius:24px;padding:clamp(23px,4vw,40px);background:var(--panel);border:1px solid var(--word-border);box-shadow:var(--shadow)}
+.personal-card h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;margin:12px 0;color:var(--ink)}
+.personal-card p{line-height:1.7;color:var(--muted)}
+.personal-card input[type="url"],.personal-card input[type="password"]{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px}
+.private-remember{display:flex;gap:8px;align-items:center;margin-top:16px}
+.private-remember input{accent-color:var(--word-accent);width:18px;height:18px}
+.private-state{margin:16px 0;padding:14px;background:var(--word-soft);border:1px solid var(--word-border);border-radius:12px;color:var(--word-accent);font-weight:650}
+.private-note-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}
+#privateStatus{font-weight:600}
+#privateTestOutput:not(:empty){background:var(--word-soft);border:1px solid var(--word-border);border-radius:14px;padding:16px;margin:15px 0}
+#privateTestOutput .translation-answer{display:flex;align-items:start;justify-content:space-between;gap:10px}

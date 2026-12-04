@@ -1,11 +1,20 @@
 # WordRoots Lab — kişisel Gemini bağlantısı
 
-GitHub Pages statik bir site olduğu için Gemini API anahtarı tarayıcıya veya GitHub kaynak koduna **yazılmamalı**.
+Kelime kütüphanesi herkese açık kalır. Çeviri düğmesi yalnızca doğrulanan kişisel cihazlarda görünür; Worker doğrulama olmadan çeviri isteklerini reddeder. Gemini API anahtarı GitHub'a veya tarayıcıya yazılmaz.
 
-1. Google AI Studio (https://aistudio.google.com/apikey) üzerinde faturalandırma açılmamış, ücretsiz katmanlı bir proje için API anahtarı oluştur. Gemini 3.1 Flash-Lite erişimini ve kotayı kontrol et. Ücretsiz katmanda veri kullanımı Google'ın koşullarına tabidir; hassas cümleleri göndermemelisin.
-2. Cloudflare Workers hesabında ücretsiz bir Worker oluştur, `worker.mjs` dosyasını Worker'ın ES module kodu olarak yayınla. Ücretli plan veya ek hizmet açma.
-3. Worker Settings → Variables and Secrets alanında **secret** olarak `GEMINI_API_KEY` ve uzun, rastgele bir `WORDROOTS_ACCESS_TOKEN` tanımla. Bunları kaynak koduna veya GitHub Pages'e koyma.
-4. Worker'ı yayınla. Verilen HTTPS adresinin sonuna `/translate` ekle (ör. `https://<worker-adı>.<hesap>.workers.dev/translate`).
-5. WordRoots Lab'da bir kelimenin Kendi cümlelerim bölümünde Gemini ayarlarını aç. Worker adresini ve kişisel erişim kodunu (Gemini anahtarı değil) gir. Bağlantıyı test et. Kod sadece tarayıcı belleğinde kalır; yenileme sonrası yeniden girilir.
+## Bir defalık kurulum
 
-İstekler yalnızca WordRoots Lab kaynak adresinden ve doğru kişisel erişim koduyla kabul edilir. API anahtarı ve erişim kodu sunucu sırlarıdır. Faturalandırmayı açmazsan ücretsiz kota dolduğunda çeviri durur. Kotalar ve modeller değişebilir; https://ai.google.dev/gemini-api/docs/pricing adresini kontrol et.
+1. [Google AI Studio](https://aistudio.google.com/apikey) üzerinde faturalandırması açılmamış, ücretsiz katmanlı bir proje için API anahtarı oluştur. Gemini 3.1 Flash-Lite erişimini ve kotayı kontrol et; anahtarı paylaşma.
+2. [Cloudflare](https://dash.cloudflare.com/) → Workers & Pages → Create application → Create Worker (Hello World) → Deploy. Ardından Edit code ile varsayılan kodu bu klasördeki [worker.mjs](worker.mjs) içeriğiyle değiştirip Deploy yap. Ücretli plan açma.
+3. Worker → Settings → Variables and Secrets → Add alanında iki **Secret** ekle:
+   - `GEMINI_API_KEY`: Google AI Studio'da oluşturduğun anahtar.
+   - `WORDROOTS_ACCESS_TOKEN`: Parola yöneticinle ürettiğin en az 24 karakterlik rastgele kişisel erişim kodu.
+   Kaydet/yayınla. İki değeri de kaynak koduna ekleme.
+4. Worker'ın HTTPS adresini kopyala (ör. `https://worker-adin.hesabin.workers.dev`).
+5. [Kişisel bağlantı](https://bzydnli.github.io/WordRootsLab/#/personal) sayfasını aç. Worker adresini ve kişisel erişim kodunu gir; **Bu kişisel cihazı hatırla** işaretli kalsın. Bağlantıyı doğrula, ardından örnek çeviriyi dene.
+
+## Günlük kullanım
+
+Doğrulanmış cihazda kelime sayfalarındaki Kendi cümlelerim bölümünde çeviri düğmesi belirir. Aynı tarayıcıda yeniden açtığında tekrar kod girmen gerekmez. Cihazda API anahtarı veya kişisel erişim kodu değil, imzalı oturum anahtarı saklanır. Oturum 90 gün geçerlidir; son 30 gününde siteyi tekrar açarsan otomatik yenilenir. Başka cihaz veya temizlenmiş tarayıcı verileri için tekrar giriş gerekir. Paylaşılan bilgisayarlarda hatırlamayı kapat. Kişisel sayfadan bu cihazın oturumunu silebilirsin; bütün cihazları iptal etmek için Worker'daki erişim kodunu değiştir.
+
+Kişisel bağlantı adresinin bilinmesi erişim yetkisi vermez; Worker geçerli imzalı oturumu sunucuda kontrol eder. Ücretsiz kota dolduğunda, faturalandırma açılmamışsa çeviri durur. Ücretsiz katmanda verilerin kullanımı Google'ın koşullarına tabidir; hassas metin gönderme. Güncel kota/model bilgisi: https://ai.google.dev/gemini-api/docs/pricing

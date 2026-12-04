@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const sources=['data.js',...fs.readdirSync('.').filter(x=>x.startsWith('family-')&&x.endsWith('.js')),'translation.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n');
 class Mock {
  constructor(attrs={}){this.attrs=attrs;this.id=attrs.id;this.className=attrs.class||'';this.dataset={};this.style={};this.value='';this.textContent='';this.hidden=false;this.disabled=false;this._html='';this.classes=new Set(this.className.split(' '));this.classList={toggle:(c,on)=>on?this.classes.add(c):this.classes.delete(c),add:c=>this.classes.add(c),remove:c=>this.classes.delete(c)};for(const [k,v] of Object.entries(attrs))if(k.startsWith('data-'))this.dataset[k.slice(5)]=v}
- set innerHTML(h){this._html=h;if(this.id==='app'){dynamic=[];for(const m of h.matchAll(/<([a-z]+)\b([^>]*?)>/gi)){const a={};for(const x of m[2].matchAll(/([\w-]+)="([^"]*)"/g))a[x[1]]=x[2];if(a.id||a.class||a['data-word']||a['data-cue']){const e=new Mock(a);dynamic.push(e)}}}}
+ set innerHTML(h){this._html=h;if(this.id==='app'||this.id==='privateTranslation'){if(this.id==='app')dynamic=[];else dynamic=dynamic.filter(x=>!['translateNotes','translationOutput'].includes(x.id));for(const m of h.matchAll(/<([a-z]+)\b([^>]*?)>/gi)){const a={};for(const x of m[2].matchAll(/([\w-]+)="([^"]*)"/g))a[x[1]]=x[2];if(a.id||a.class||a['data-word']||a['data-cue']){const e=new Mock(a);dynamic.push(e)}}}}
  get innerHTML(){return this._html}
  setAttribute(k,v){this.attrs[k]=v}
  addEventListener(){}
@@ -23,7 +23,7 @@ const data=vm.runInContext('families',ctx);assert.equal(data.length,5);let pages
 for(const f of data){
  ctx.location.hash='#/root/'+f.id;vm.runInContext('render()',ctx);assert.ok(get('app').innerHTML.includes(f.rootForms));assert.ok(get('app').innerHTML.includes('İngilizce metni göster'));
  for(const w of [...f.words,...f.extra]){
-  ctx.location.hash='#/root/'+f.id+'/'+w.id;vm.runInContext('render()',ctx);assert.equal(count(),1);assert.equal(doc.querySelectorAll('.step').length,6);assert.ok(get('app').innerHTML.includes('İngilizce metni göster'));
+  ctx.location.hash='#/root/'+f.id+'/'+w.id;vm.runInContext('render()',ctx);assert.equal(count(),1);assert.equal(doc.querySelectorAll('.step').length,6);assert.ok(get('app').innerHTML.includes('İngilizce metni göster'));assert.equal(get('translateNotes'),null);
   for(let i=0;i<4;i++)get('next').onclick();assert.equal(get('step-4').hidden,false);get('notes').value='Kendi notum '+w.word;get('notes').oninput();get('mode').onclick();assert.equal(count(),6);vm.runInContext('render()',ctx);assert.equal(get('notes').value,'Kendi notum '+w.word);pages++;
  }
  ctx.location.hash='#/root/'+f.id+'/review';vm.runInContext('render()',ctx);assert.equal(doc.querySelectorAll('.step').length,4);
@@ -34,4 +34,10 @@ assert.equal(vm.runInContext("searchLibrary('INTROSPECTION').words[0].w.word",ct
 assert.equal(vm.runInContext("searchLibrary('saygi').words.some(r=>r.w.word==='Respect')",ctx),true);
 assert.equal(vm.runInContext("searchLibrary('postpone').words[0].w.word",ctx),'Postpone');
 get('themeToggle').onclick();assert.equal(doc.documentElement.dataset.appearance,'dark');assert.equal(JSON.parse(stored.get('wordroots-v2:appearance')),'dark');get('themeToggle').onclick();assert.equal(doc.documentElement.dataset.appearance,'light');
+route('perspective');assert.equal(get('translateNotes'),null);
+ctx.location.hash='#/personal';vm.runInContext('render()',ctx);assert.ok(get('privateForm'));assert.ok(!get('testPrivate'));
+vm.runInContext("applySession('https://sample.workers.dev/translate',{authenticated:true,token:'wr1.mock'},true)",ctx);
+route('perspective');assert.ok(get('translateNotes'));assert.ok(get('translationOutput'));
+assert.ok(stored.get('wordroots-v2:private-translation-v1').includes('wr1.mock'));
+vm.runInContext('disconnectPrivate()',ctx);assert.equal(get('translateNotes'),null);assert.equal(JSON.parse(stored.get('wordroots-v2:private-translation-v1')),null);
 console.log('PASS:',pages,'word routes, 5 roots/explore/review, all-text, saved notes, theme and search, connections.');
