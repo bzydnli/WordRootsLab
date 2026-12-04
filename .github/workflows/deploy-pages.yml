@@ -24,9 +24,11 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p dist
-          cp index.html styles.css app.js data.js .nojekyll dist/
+          cp index.html styles.css app.js data.js family-*.js translation.js .nojekyll dist/
           node --check app.js
           node --check data.js
+          for script in family-*.js translation.js; do node --check "$script"; done
+          node vm-smoke.cjs
       - uses: actions/configure-pages@v5
         with:
           enablement: true
