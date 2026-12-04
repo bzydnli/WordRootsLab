@@ -1,20 +1,33 @@
-# WordRoots Lab — kişisel Gemini bağlantısı
+# Optional Translation Service
 
-Kelime kütüphanesi herkese açık kalır. Çeviri düğmesi yalnızca doğrulanan kişisel cihazlarda görünür; Worker doğrulama olmadan çeviri isteklerini reddeder. Gemini API anahtarı GitHub'a veya tarayıcıya yazılmaz.
+Cloudflare Worker adapter for authenticated English translation requests using the Gemini API. The public learning application operates independently of this service.
 
-## Bir defalık kurulum
+## Architecture
 
-1. [Google AI Studio](https://aistudio.google.com/apikey) üzerinde faturalandırması açılmamış, ücretsiz katmanlı bir proje için API anahtarı oluştur. Gemini 3.1 Flash-Lite erişimini ve kotayı kontrol et; anahtarı paylaşma.
-2. [Cloudflare](https://dash.cloudflare.com/) → Workers & Pages → Create application → Create Worker (Hello World) → Deploy. Ardından Edit code ile varsayılan kodu bu klasördeki [worker.mjs](worker.mjs) içeriğiyle değiştirip Deploy yap. Ücretli plan açma.
-3. Worker → Settings → Variables and Secrets → Add alanında iki **Secret** ekle:
-   - `GEMINI_API_KEY`: Google AI Studio'da oluşturduğun anahtar.
-   - `WORDROOTS_ACCESS_TOKEN`: Parola yöneticinle ürettiğin en az 24 karakterlik rastgele kişisel erişim kodu.
-   Kaydet/yayınla. İki değeri de kaynak koduna ekleme.
-4. Worker'ın HTTPS adresini kopyala (ör. `https://worker-adin.hesabin.workers.dev`).
-5. [Kişisel bağlantı](https://bzydnli.github.io/WordRootsLab/#/personal) sayfasını aç. Worker adresini ve kişisel erişim kodunu gir; **Bu kişisel cihazı hatırla** işaretli kalsın. Bağlantıyı doğrula, ardından örnek çeviriyi dene.
+- The Worker validates an access credential before issuing a signed, time-limited device session.
+- Translation requests require a valid session and are processed server-side.
+- The Gemini API key remains in the Worker's encrypted secret configuration; it is not included in the static website or generated deployment package.
+- Remembered sessions are stored locally on the authorized device. Changing the access secret invalidates existing sessions.
 
-## Günlük kullanım
+## Configuration
 
-Doğrulanmış cihazda kelime sayfalarındaki Kendi cümlelerim bölümünde çeviri düğmesi belirir. Aynı tarayıcıda yeniden açtığında tekrar kod girmen gerekmez. Cihazda API anahtarı veya kişisel erişim kodu değil, imzalı oturum anahtarı saklanır. Oturum 90 gün geçerlidir; son 30 gününde siteyi tekrar açarsan otomatik yenilenir. Başka cihaz veya temizlenmiş tarayıcı verileri için tekrar giriş gerekir. Paylaşılan bilgisayarlarda hatırlamayı kapat. Kişisel sayfadan bu cihazın oturumunu silebilirsin; bütün cihazları iptal etmek için Worker'daki erişim kodunu değiştir.
+Deploy [`worker.mjs`](worker.mjs) as a Cloudflare Worker. Configure the following values as Worker secrets, never as source code:
 
-Kişisel bağlantı adresinin bilinmesi erişim yetkisi vermez; Worker geçerli imzalı oturumu sunucuda kontrol eder. Ücretsiz kota dolduğunda, faturalandırma açılmamışsa çeviri durur. Ücretsiz katmanda verilerin kullanımı Google'ın koşullarına tabidir; hassas metin gönderme. Güncel kota/model bilgisi: https://ai.google.dev/gemini-api/docs/pricing
+| Secret | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Gemini API authentication |
+| `WORDROOTS_ACCESS_TOKEN` | Random access credential, at least 24 characters |
+
+The adapter exposes `POST /translate` and validates the request origin, authentication and input size. The configured origin must match the deployed application's origin.
+
+The Gemini service is subject to the provider's availability, quotas, pricing and data-use policies. Review the [Gemini API documentation](https://ai.google.dev/gemini-api/docs) before deployment.
+
+## Tests
+
+Run the isolated authentication and translation-adapter tests with Node.js:
+
+```bash
+node gemini/worker-test.mjs
+```
+
+The tests use a mocked Gemini response and do not consume API quota.
