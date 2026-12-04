@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="İngilizce kelimelerin köklerini keşfet, sesli hikâyelerle anlamı keşfet ve kendi cümlelerini kur.">
+<meta name="description" content="İngilizce kelimelerin köklerini keşfet, anlam gelişimini keşfet ve kendi cümlelerini kur.">
 <title>WordRoots Lab · Etimoloji Playground</title>
 <link rel="stylesheet" href="styles.css">
 <script src="data.js" defer></script>
-<script src="audio-manifest.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -17,8 +16,8 @@
 <nav class="topnav" aria-label="Ana menü"><a href="#/" id="navHome">Ana sayfa</a><a href="#/library" id="navLibrary">Kök kütüphanesi</a><button class="settings-btn" id="openSettings" aria-label="Ses ayarları" title="Ses ayarları">⚙ <span>Ses ayarları</span></button></nav>
 </header>
 <main id="app"></main>
-<footer class="footer"><span>WordRoots Lab</span><span>Bir kelimenin arkasındaki düşünceyi keşfet.</span><span>Etimoloji · Hikâyeler</span></footer>
-<dialog id="settings"><form method="dialog"><div class="dialog-head"><div><span class="label">SES AYARLARI</span><h2>Anlatıcını seç</h2></div><button class="icon-btn" value="close" aria-label="Kapat">×</button></div><label class="setting-label" for="trVoice">Türkçe anlatıcı</label><div class="setting-row"><select id="trVoice"></select><button type="button" class="outline" id="testTr">Dinle</button></div><label class="setting-label" for="enVoice">İngilizce telaffuz</label><div class="setting-row"><select id="enVoice"></select><button type="button" class="outline" id="testEn">Dinle</button></div><label class="setting-label" for="rate">Anlatım hızı</label><select id="rate"><option value=".75">0.75×</option><option value=".85">0.85×</option><option value=".95">0.95×</option><option value="1">1×</option><option value="1.15">1.15×</option></select><button class="primary" value="close">Tamam</button></form></dialog>
+<footer class="footer"><span>WordRoots Lab</span><span>Bir kelimenin arkasındaki düşünceyi keşfet.</span><span>Etimoloji · Kelime aileleri</span></footer>
+<dialog id="settings"><form method="dialog"><div class="dialog-head"><div><span class="label">SES AYARLARI</span><h2>İngilizce telaffuz</h2></div><button class="icon-btn" value="close" aria-label="Kapat">×</button></div><label class="setting-label" for="enVoice">İngilizce telaffuz</label><div class="setting-row"><select id="enVoice"></select><button type="button" class="outline" id="testEn">Dinle</button></div><label class="setting-label" for="rate">Telaffuz hızı</label><select id="rate"><option value=".75">0.75×</option><option value=".85">0.85×</option><option value=".95">0.95×</option><option value="1">1×</option><option value="1.15">1.15×</option></select><button class="primary" value="close">Tamam</button></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

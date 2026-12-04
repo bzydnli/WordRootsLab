@@ -10,15 +10,15 @@ const families = [
       {
         "word": "Perspective",
         "meta": "İsim · /pərˈspek.tɪv/",
-        "prefixes": [
-          "Per: İçinden, boyunca.",
-          "Specere: Bakmak, görmek."
-        ],
         "meaning": "Bakış açısı, olayları ele alış biçimi, farklı bir açıdan değerlendirmek, bir şeyi zihninde yeniden konumlandırmak.",
         "patterns": [
           [
             "From my perspective",
             "Benim bakış açımdan"
+          ],
+          [
+            "A different perspective on life",
+            "Hayata farklı bir bakış açısı"
           ],
           [
             "Gain a new perspective",
@@ -30,66 +30,76 @@ const families = [
           ],
           [
             "Put things into perspective",
-            "Olayları daha geniş bir çerçevede değerlendirmek"
+            "Olayları gerçek boyutlarıyla değerlendirmek"
           ],
           [
-            "A different perspective on life",
-            "Hayata farklı bir bakış açısı"
+            "Keep things in perspective",
+            "Olayları bütünü göz önünde bulundurarak değerlendirmek"
           ],
           [
             "See things from someone else's perspective",
-            "Olayları başkasının bakış açısından görmek"
-          ],
-          [
-            "Lose perspective",
-            "Olayları geniş çerçevede değerlendirme yetisini kaybetmek"
+            "Olaylara başkasının açısından bakmak"
           ]
         ],
-        "prompt": "Geçmişte seni üzen ama bugün başka türlü gördüğün bir olay var mı? Ya da başarıya, ilişkilere, hayata bakışın nasıl değişti? Aklından geçtiği gibi yaz.",
+        "prompt": "Bakış açının değiştiği bir deneyimi, bir probleme hangi açıdan yaklaştığını veya bir başkasının bakış açısını anlamaya çalıştığın bir durumu kendi Türkçe cümlelerinle anlat.",
         "id": "perspective",
-        "direction": "İçinden bakmak",
+        "direction": "Bakış açısı",
         "latin": "perspicere",
         "latinSay": "per-spi-ke-re",
-        "scene": "Bir pencere, iki dünya",
-        "lead": "Aynı manzarayı gören iki insan düşün. Biri yağmuru, diğeri toprağın yeniden canlanmasını görüyor.",
-        "origin": "Bu kelime, Latince bir şeyin içinden bakmak ve dikkatlice görmek anlamına gelen fiilden doğdu. İngilizcede on dördüncü yüzyılın sonlarında optik ve görme bilimiyle ilişkiliydi. Rönesans ressamları düz bir yüzeyde uzaklığı ve derinliği göstermek için perspektif kullandı: çizgiler uzakta birleşiyor, yakındaki nesneler büyük, uzaktakiler küçük görünüyordu. Resim değişmese bile gözün bulunduğu yer görüntüyü değiştiriyordu. Zamanla bakma eylemi zihinsel bir anlam kazandı. Artık yalnızca dünyayı gözlerimizle nasıl gördüğümüzü değil, olayları hangi deneyimlerin içinden gördüğümüzü de anlatıyordu.",
-        "mind": "Geçmişte başarısızlık olarak gördüğün bir deneyimi hatırla. O gün baktığında kaybettiğini düşünmüş olabilirsin. Yıllar sonra aynı deneyimin sana bir sınır çizme veya yön değiştirme cesareti verdiğini fark edebilirsin. Olan şey değişmedi; onu gördüğün yer değişti. İşte bu nedenle bakış açısı, kişinin bir olay hakkında ne düşündüğünden biraz daha derindir. Bir görüş, vardığın sonuçtur; bakış açısı ise o sonuca varırken dünyayı gördüğün çerçevedir. Bazen olayları daha geniş bir çerçeveye yerleştirmek, tek bir olumsuzluğun bütün hayatın olmadığını hatırlatır.",
-        "insight": "Olay aynı kalabilir. Onu gördüğün yer değişebilir.",
+        "origin": [
+          "Perspicere, Latincede bir şeyin içinden bakmak, dikkatlice incelemek ve açıkça görmek anlamlarında kullanılıyordu.",
+          "Orta Çağ’da bu kökten türeyen sözcükler görme bilimi ve optikle ilişkilendirildi. Perspective, İngilizceye 14. yüzyılın sonlarında optikle ilgili bir terim olarak girdi.",
+          "Rönesans döneminde ressamların üç boyutlu nesneleri iki boyutlu bir yüzey üzerinde derinlik oluşturacak şekilde resmetmesiyle kelime sanatta da kullanılmaya başladı.",
+          "Daha sonra bu düşünce zihinsel değerlendirmelere aktarıldı. Bir konunun parçalarını birbiriyle ilişkili olarak görmek, olayın bütün içindeki yerini anlamak ve belirli bir açıdan değerlendirmek gibi anlamlar kazandı."
+        ],
+        "mind": [
+          "Perspective, bir konuyu hangi açıdan ve hangi çerçeve içerisinde değerlendirdiğini ifade eder. Kişinin deneyimleri, sahip olduğu bilgiler, mesleği ve içinde bulunduğu koşullar bu değerlendirmeyi şekillendirebilir.",
+          "Bir probleme mühendis gözüyle bakmak, bir olayı başka bir insanın açısından değerlendirmek, yaşadığın bir deneyim sonucunda başarı anlayışının değişmesi veya küçük bir problemi hayatının bütünü içerisinde değerlendirmek gibi düşünceleri bu kelimeyle ifade edebilirsin.",
+          "Opinion bir konu hakkındaki görüşünü ifade ederken perspective o görüşün oluştuğu bakış açısını da ifade edebilir."
+        ],
+        "insight": "Bakış açısı ve değerlendirme çerçevesi",
         "examples": [
           [
             "My perspective on success has changed over the years.",
             "Yıllar içinde başarıya bakış açım değişti."
           ],
           [
-            "From my perspective, being successful and feeling fulfilled are two different things.",
-            "Benim bakış açımdan başarılı olmak ve kendini tatmin olmuş hissetmek iki farklı şey."
+            "We should look at this problem from the user's perspective, rather than a technical perspective.",
+            "Bu problemi teknik açıdan değil, kullanıcı açısından değerlendirmeliyiz."
           ],
           [
-            "Sometimes we need to step away from a situation to gain a new perspective.",
-            "Bazen yeni bir bakış açısı kazanmak için bir durumdan biraz uzaklaşmamız gerekir."
+            "My experiences have given me a different perspective on life.",
+            "Yaşadığım deneyimler bana hayata karşı farklı bir bakış açısı kazandırdı."
           ],
           [
-            "Looking back, I can see those experiences from a completely different perspective.",
-            "Geriye baktığımda o deneyimleri tamamen farklı bir bakış açısıyla görebiliyorum."
+            "Sometimes we need to step back to put things into perspective.",
+            "Bazen olayları doğru değerlendirebilmek için onlardan biraz uzaklaşmak gerekiyor."
           ],
           [
-            "Talking to her helped me put things into perspective.",
-            "Onunla konuşmak, yaşadıklarımı daha geniş bir çerçevede değerlendirmeme yardımcı oldu."
+            "When I look at things from her perspective, I can understand why she acted that way.",
+            "Onun açısından baktığımda neden böyle davrandığını anlayabiliyorum."
           ]
-        ]
+        ],
+        "prefix": "per-",
+        "prefixMeaning": "İçinden, boyunca",
+        "base": "specere",
+        "baseMeaning": "Bakmak, görmek",
+        "latinForms": "perspicere (perspikere)",
+        "historical": "İçinden görmek, dikkatlice incelemek",
+        "source": "https://www.etymonline.com/word/perspective"
       },
       {
         "word": "Respect",
         "meta": "İsim ve fiil · /rɪˈspekt/",
-        "prefixes": [
-          "Re: Geriye.",
-          "Specere: Bakmak."
-        ],
         "meaning": "Saygı duymak, değerini tanımak, sınırlarını gözetmek, kararına saygı göstermek, ciddiye almak.",
         "patterns": [
           [
+            "Respect someone's decision",
+            "Birinin kararına saygı göstermek"
+          ],
+          [
             "Respect someone's boundaries",
-            "Birinin sınırlarına saygı göstermek"
+            "Birinin sınırlarını gözetmek"
           ],
           [
             "Earn someone's respect",
@@ -100,121 +110,194 @@ const families = [
             "Birine duyduğu saygıyı kaybetmek"
           ],
           [
-            "Have respect for yourself",
-            "Kendine saygı duymak"
-          ],
-          [
             "Mutual respect",
             "Karşılıklı saygı"
+          ],
+          [
+            "With all due respect",
+            "Tüm saygımla, müsaadenizle"
+          ],
+          [
+            "In this respect",
+            "Bu açıdan, bu bakımdan"
+          ],
+          [
+            "In many respects",
+            "Pek çok açıdan"
+          ],
+          [
+            "With respect to",
+            "İle ilgili olarak"
+          ],
+          [
+            "Pay your respects",
+            "Saygılarını sunmak"
           ]
         ],
-        "prompt": "Birinin kararına katılmadığın halde saygı gösterdiğin bir anı veya kendine daha fazla saygı duymak istediğin bir durumu düşün.",
+        "prompt": "Saygı duyduğun veya gözettiğin bir şeyden, bir konuyla ilgili görüşünden ya da iki şeyi belli bir açıdan karşılaştırdığın bir durumdan kendi Türkçe cümlelerinle söz et.",
         "id": "respect",
-        "direction": "Dönüp bakmak",
+        "direction": "Dikkate almak, saygı duymak",
         "latin": "respicere",
         "latinSay": "res-pi-ke-re",
-        "scene": "Bir an durup dönmek",
-        "lead": "Yanından geçip gidebilirdin. Ama durdun, baktın ve karşındaki insanı gerçekten dikkate aldın.",
-        "origin": "Latince kökeninde geriye dönüp bakma, dikkate alma ve düşünme hareketi vardı. Birinin varlığını fark etmek, o kişiye yeterince önem verip üzerinde durmak anlamına da gelir. Zamanla bu dikkate alma düşüncesi, bir insanın değerini tanımaya ve ona karşı saygılı davranmaya bağlandı. Bugün bu kelime hem bir insana duyduğumuz saygıyı, hem de onun sınırlarına, kararlarına veya haklarına gösterdiğimiz özeni anlatır. Bu sadece hayranlık duymak değildir; bazen bir tercihi beğenmesek bile onun varlığını ve önemini kabul etmektir.",
-        "mind": "Bir arkadaşının kararına katılmadığını düşün. Onu kendi istediğin yöne çekmeye çalışmadan dinleyebilirsin. Sınırını fark eder, kararının kendisine ait olduğunu kabul edersin. Bu, onun her yaptığına katıldığın anlamına gelmez. Aynı bakış kendine de çevrilebilir: kendi ihtiyaçlarını küçümsemeden, başkalarının onayına bağlı olmadan dikkate almak. Saygı her zaman sıcak bir duygu değildir. Bazen karşındakinin bağımsız bir insan olduğunun sessizce kabul edilmesidir. Birine duyduğun saygı, onun davranışlarıyla zaman içinde artabilir veya azalabilir.",
-        "insight": "Dikkate almak, aynı fikirde olmak zorunda olmak değildir.",
+        "origin": [
+          "Latince respicere, geriye dönüp bakmanın yanında bir şeyi göz önünde bulundurmak, dikkate almak ve üzerinde düşünmek anlamlarında kullanılıyordu.",
+          "İngilizceye 14. yüzyılın sonlarında giren respect kelimesinin ilk anlamları arasında ilişki, ilgi ve dikkate alma bulunuyordu.",
+          "16. yüzyılda kelime, bir insanın özelliklerini ve değerini kabul etmek, ona karşı özenli davranmak ve saygı duymak anlamlarını da kazandı.",
+          "İlginç olan, kelimenin eski anlamlarının kaybolmamış olmasıdır. Bugün İngilizcede bir konuyla ilgili konuşurken, bir şeyi belirli bir yönden değerlendirirken veya bir insana değer verdiğimizi anlatırken aynı kelimeyi kullanabiliyoruz."
+        ],
+        "mind": [
+          "Bir insanın bilgi ve deneyimine değer verdiğini, kararlarını kabul ettiğini, kişisel alanını gözettiğini veya düşüncelerine katılmasan bile onları dikkate aldığını söylemek istediğinde respect kullanabilirsin.",
+          "Birinin haklarına, kurallara, insanların özel hayatına veya belirli sınırlara saygı göstermek de bu kelimenin kapsamındadır.",
+          "Ancak kelimenin saygıyla hiçbir ilgisi olmayan kullanımları da vardır. Örneğin iki sistemi belirli bir yönden karşılaştırdığında, bir konuyla ilgili açıklama yaptığında veya bir şeyin hangi bakımdan farklı olduğunu anlattığında da respect kullanabilirsin."
+        ],
+        "insight": "Değer vermek, gözetmek, ilgili olmak",
         "examples": [
           [
-            "I respect your decision, even if I don't agree with it.",
-            "Katılmasam bile kararına saygı duyuyorum."
+            "I don't expect people to agree with me, but I expect them to respect my decisions.",
+            "İnsanların benimle aynı fikirde olmasını beklemiyorum ama kararlarıma saygı duymalarını bekliyorum."
           ],
           [
-            "We can disagree and still have mutual respect.",
-            "Farklı fikirlerde olup yine de birbirimize saygı duyabiliriz."
+            "I have great respect for her knowledge and experience.",
+            "Onun bilgi ve deneyimine gerçekten değer veriyorum."
           ],
           [
-            "I am learning to respect my own boundaries.",
-            "Kendi sınırlarıma saygı göstermeyi öğreniyorum."
+            "I find it difficult to respect someone who is dishonest with others.",
+            "İnsanlara karşı dürüst olmayan birine saygı duymakta zorlanıyorum."
           ],
           [
-            "She earned my respect by being honest with me.",
-            "Bana dürüst davranarak saygımı kazandı."
+            "The two systems are similar in many respects.",
+            "İki sistem birçok açıdan birbirine benziyor."
           ],
           [
-            "I lost respect for him when he refused to take responsibility.",
-            "Sorumluluk almayı reddettiğinde ona olan saygımı kaybettim."
+            "In this respect, the previous method had an advantage.",
+            "Bu bakımdan önceki yöntem daha avantajlıydı."
+          ],
+          [
+            "I have some concerns with respect to the cost of the project.",
+            "Projenin maliyetiyle ilgili bazı endişelerim var."
+          ],
+          [
+            "With all due respect, I don't think this is the right approach.",
+            "Tüm saygımla, bunun doğru bir yaklaşım olduğunu düşünmüyorum."
           ]
-        ]
+        ],
+        "prefix": "re-",
+        "prefixMeaning": "Geriye, tekrar",
+        "base": "specere",
+        "baseMeaning": "Bakmak, görmek",
+        "latinForms": "respicere (respikere), respectus (respektus)",
+        "historical": "Dönüp bakmak, dikkate almak",
+        "source": "https://www.etymonline.com/word/respect"
       },
       {
         "word": "Expect",
         "meta": "Fiil · /ɪkˈspekt/",
-        "prefixes": [
-          "Ex: Bu tarihsel kullanımda anlamı pekiştiren ön ek.",
-          "Spectare: Bakmak, gözlemek."
-        ],
         "meaning": "Beklemek, beklenti içinde olmak, bir şeyin olacağını düşünmek, birinden bir davranış beklemek.",
         "patterns": [
           [
-            "Expect something from someone",
-            "Birinden bir şey beklemek"
+            "Expect something to happen",
+            "Bir şeyin gerçekleşmesini beklemek"
           ],
           [
             "Expect someone to do something",
-            "Birinin bir şey yapmasını beklemek"
+            "Birinden bir şey yapmasını beklemek"
+          ],
+          [
+            "Expect something from someone",
+            "Birinden bir şey beklemek"
           ],
           [
             "Meet expectations",
             "Beklentileri karşılamak"
           ],
           [
-            "Beyond my expectations",
-            "Beklentilerimin ötesinde"
+            "Exceed expectations",
+            "Beklentileri aşmak"
           ],
           [
             "As expected",
             "Beklendiği gibi"
           ],
           [
-            "Expect something to happen",
-            "Bir şeyin gerçekleşmesini beklemek"
+            "Be expected to do something",
+            "Bir şeyi yapması beklenmek"
+          ],
+          [
+            "Be expecting a baby",
+            "Bebek beklemek"
           ]
         ],
-        "prompt": "İnsanlardan ne bekliyorsun? Gerçekleşmesini umduğun ama pek beklemediğin bir şey var mı? Kendi deneyiminden yola çık.",
+        "prompt": "Bir insandan beklentini, bir olayın nasıl sonuçlanacağını düşündüğünü veya beklediğinden farklı gelişen bir durumu kendi Türkçe cümlelerinle yaz.",
         "id": "expect",
-        "direction": "Gerçekleşmesini gözlemek",
+        "direction": "Beklemek, öngörmek",
         "latin": "exspectare",
         "latinSay": "eks-spek-ta-re",
-        "scene": "Henüz gelen yok",
-        "lead": "Bir tren istasyonundasın. Raylara bakıyorsun. Tren daha gelmedi ama zihninde onun geleceği bir an çoktan var.",
-        "origin": "Latince kökenindeki eylem gözlemek, bir şeyin gerçekleşmesini beklemek anlamına geliyordu. Beklerken gözün henüz ortada olmayan bir şeye çevrilir. Bu fiziksel görüntü zamanla geleceğe ilişkin zihinsel bir beklentiye dönüştü. İngilizcede artık yalnızca birinin gelmesini beklemek değil, olayın gerçekleşeceğini düşünmek ya da birinden belirli bir davranış beklemek için kullanılıyor. Elindeki deneyimler, bilgiler ve ilişkiler zihninde gelecek hakkında bir tasarım oluşturuyor. Kelimenin içinde henüz gerçekleşmeyen ama zihnimizin yer ayırdığı bir olay var.",
-        "mind": "Bir görüşmede iyi sonuç almayı umabilirsin fakat zor geçeceğini bekleyebilirsin. Umut, olmasını istediğin şeyi; beklenti, olacağını düşündüğün veya gerçekleşmesini talep ettiğin şeyi anlatır. Beklediğin şey hoşuna gitmek zorunda değildir. Bir arkadaşından dürüstlük bekleyebilirsin, iş yoğunluğu nedeniyle yorucu bir hafta bekleyebilirsin. Gerçeklik zihnindeki beklentiden farklı olduğunda şaşırabilir veya hayal kırıklığı yaşayabilirsin; bazen de beklediğinden daha iyi bir şey olur. Beklemek burada pasifçe zaman geçirmek değil, geleceğe dair zihninde bir öngörü taşımaktır.",
-        "insight": "Umut, istediğin gelecek; beklenti, gerçekleşeceğini düşündüğün gelecek.",
+        "origin": [
+          "Latince exspectare, bir şeyin gerçekleşmesini gözlemek, beklemek ve gelecekte gerçekleşeceğini düşünmek anlamlarında kullanılıyordu.",
+          "Burada gözlemleme eylemi, henüz meydana gelmemiş bir olaya yöneliyor. Fiziksel olarak bir şeyin ortaya çıkmasını gözlemek ile zihinsel olarak onun gerçekleşeceğini düşünmek arasında bir anlam bağlantısı oluşuyor.",
+          "İngilizcede 16. yüzyıldan itibaren beklemek anlamıyla kullanılan sözcük, daha sonra öngörmek, birinin belirli bir davranışta bulunacağına güvenmek ve ondan bir şey talep etmek gibi anlamlar kazandı."
+        ],
+        "mind": [
+          "Bir olayın belirli bir şekilde sonuçlanacağını düşünüyorsan, bir insanın nasıl davranacağına ilişkin beklentin varsa veya eldeki bilgilerden hareketle geleceğe ilişkin bir tahminde bulunuyorsan expect kullanabilirsin.",
+          "Kelime her zaman istediğin bir sonucu ifade etmez. Olmasını istemediğin bir şeyin gerçekleşeceğini de düşünebilirsin.",
+          "Expect ayrıca hamilelik bağlamında bebek beklemek anlamında da kullanılır."
+        ],
+        "insight": "Beklemek, öngörmek",
         "examples": [
           [
             "I didn't expect things to turn out this way.",
-            "Olayların böyle sonuçlanmasını beklemiyordum."
+            "Olayların bu şekilde sonuçlanacağını düşünmemiştim."
           ],
           [
-            "I expect people to be honest with me.",
-            "İnsanların bana karşı dürüst olmasını bekliyorum."
+            "I expect people to communicate openly with me.",
+            "İnsanların benimle açık bir şekilde iletişim kurmasını bekliyorum."
           ],
           [
-            "The experience was beyond my expectations.",
-            "Deneyim beklentilerimin ötesindeydi."
+            "I don't expect us to get results that quickly.",
+            "Bu kadar kısa sürede sonuç alacağımızı düşünmüyorum."
           ],
           [
-            "I hope it goes well, but I expect it to be difficult.",
-            "İyi geçmesini umuyorum ama zor olacağını düşünüyorum."
+            "I expected the job to be more complicated.",
+            "İşin daha karmaşık olacağını tahmin etmiştim."
           ],
           [
-            "The results didn't meet my expectations.",
-            "Sonuçlar beklentilerimi karşılamadı."
+            "The project exceeded my expectations.",
+            "Proje beklediğimden çok daha iyi sonuç verdi."
+          ],
+          [
+            "They can't expect me to do all of this on my own.",
+            "Benden bütün bunları tek başıma yapmamı bekleyemezler."
           ]
-        ]
+        ],
+        "prefix": "ex-",
+        "prefixMeaning": "Bu kullanımda pekiştirme",
+        "base": "spectare",
+        "baseMeaning": "Bakmak, gözlemek",
+        "latinForms": "exspectare (eksspektare)",
+        "historical": "Gerçekleşmesini gözlemek",
+        "compare": [
+          [
+            "Expect",
+            "Gerçekleşeceğini düşünmek veya gerçekleşmesini beklemek"
+          ],
+          [
+            "Hope",
+            "Gerçekleşmesini istemek, ummak"
+          ],
+          [
+            "Wait",
+            "Bir şey gerçekleşene kadar beklemek"
+          ]
+        ],
+        "contrast": [
+          "I hope it goes well, but I expect it to be difficult.",
+          "Bir iş görüşmesinin iyi geçmesini umabilirsin ama zor geçeceğini düşünüyor olabilirsin."
+        ],
+        "source": "https://www.etymonline.com/word/expect"
       },
       {
         "word": "Suspect",
-        "meta": "Fiil, isim ve sıfat · /səˈspekt/ (fiil)",
-        "prefixes": [
-          "Sus: Latince sub- ön ekinin değişmiş biçimi.",
-          "Specere: Bakmak."
-        ],
+        "meta": "İsim, fiil ve sıfat",
         "meaning": "Şüphelenmek, bir şeyden kuşkulanmak, öyle olduğunu düşünmek ama emin olmamak, bir ihtimali sezmek.",
         "patterns": [
           [
@@ -226,67 +309,109 @@ const families = [
             "Birinden bir konuda şüphelenmek"
           ],
           [
+            "Suspect someone of doing something",
+            "Birinin bir şey yaptığından şüphelenmek"
+          ],
+          [
+            "A prime suspect",
+            "Baş şüpheli"
+          ],
+          [
+            "A suspect claim",
+            "Şüpheli, güvenilirliği tartışmalı bir iddia"
+          ],
+          [
             "Have a suspicion",
             "Bir şüphesi olmak"
           ],
           [
             "Be suspicious of someone",
             "Birine kuşkuyla yaklaşmak"
-          ],
-          [
-            "Look suspicious",
-            "Şüpheli görünmek"
-          ],
-          [
-            "Suspect someone of doing something",
-            "Birinin bir şey yaptığından şüphelenmek"
           ]
         ],
-        "prompt": "Bir davranışın ya da bir sorunun arkasındaki nedeni sezdiğin ama henüz doğrulamadığın bir durumu düşün.",
+        "prompt": "Henüz kesinleşmemiş bir tahminini, bir davranışın arkasındaki olası nedeni veya güvenilirliğini sorguladığın bir bilgiyi kendi Türkçe cümlelerinle ifade et.",
         "id": "suspect",
-        "direction": "Kuşkuyla bakmak",
+        "direction": "Şüphelenmek, tahmin etmek",
         "latin": "suspicere",
         "latinSay": "sus-pi-ke-re",
-        "scene": "Görünenin altında",
-        "lead": "Bir odada her şey normal görünüyor. Yine de küçük bir ayrıntı, sana hikâyenin tamamını görmediğini düşündürüyor.",
-        "origin": "Bu kelimenin Latince geçmişinde alttan veya yukarıya doğru bakma gibi fiziksel bir hareket bulunur. Aynı fiilin kuşku ve güvensizlik bildiren anlamları da vardı. İngilizceye gelen biçim, zamanla bir şeyden şüphelenmeyi ifade etti. Buradaki bakış tamamen güvenen bir bakış değil; görünenin ardında başka bir şey olabileceğini düşünen bir bakış. Ancak bu kelime her zaman bir suçluyu aramakla ilgili değildir. Bir olayın nedeni hakkındaki kesinleşmemiş tahminleri de ifade eder.",
-        "mind": "Bir arkadaşının birden sessizleştiğini düşün. Belki yorulmuştur. Belki de zihnini meşgul eden bir şey vardır. Sen sadece birkaç işaret görüyorsun; onların nedenini henüz bilmiyorsun. Bir şeyden şüphelenmek, o şeyin gerçekten öyle olduğunu bilmek değildir. Bu fark önemli: gözleminden yola çıkarak bir ihtimal oluşturursun, fakat onun doğru olduğunu varsaymak zorunda değilsin. Bir mühendis olarak sorunun kaynağının belirli bir parça olduğunu da düşünebilirsin. Olası nedeni seziyorsundur, ama onu doğrulamak için daha fazla kanıta ihtiyaç duyarsın.",
-        "insight": "Bir ihtimali sezmek, onu kanıtlamak değildir.",
+        "origin": [
+          "Latince suspicere fiili yukarıya bakmak, gizlice bakmak ve birine kuşkuyla yaklaşmak gibi anlamlara sahipti. Hatta yukarıya bakma düşüncesinden dolayı hayranlık ve saygı bildiren anlamları da bulunuyordu.",
+          "Ancak İngilizceye geçen suspect kelimesinde özellikle kuşku ve güvensizlik anlamları gelişti.",
+          "14. yüzyılda şüphe uyandıran bir şeyi nitelemek için kullanılan kelime, 15. yüzyılda birinin bir şey yaptığından şüphelenmek anlamıyla fiil olarak kullanılmaya başladı. Daha sonra bir durumun doğru veya olası olduğunu düşünmek, fakat bundan emin olmamak anlamını da kazandı."
+        ],
+        "mind": [
+          "Suspect, kesin olarak bilmediğin bir durum hakkında gözlemlerine veya elindeki bilgilere dayanarak bir ihtimal üzerinde durduğunu ifade eder.",
+          "Birinin yalan söylediğinden şüphelenmek, bir problemin kaynağı hakkında tahminde bulunmak, bir davranışın arkasında farklı bir neden olduğunu düşünmek veya bir bilginin güvenilirliğini sorgulamak gibi durumlarda kullanılabilir.",
+          "Her zaman olumsuz bir anlam taşıması gerekmez. Birinin cevabı zaten bildiğini düşündüğünde de bu kelimeyi kullanabilirsin.",
+          "Fiil kullanımında vurgu ikinci hecede, isim ve sıfat kullanımında ilk hecededir."
+        ],
+        "insight": "Şüphelenmek, kesinleşmemiş bir tahminde bulunmak",
         "examples": [
           [
-            "I suspect there's more to the story.",
-            "Hikâyenin anlatılandan daha fazlası olduğunu düşünüyorum."
+            "I suspect he hasn't told me everything.",
+            "Bana her şeyi anlatmadığından şüpheleniyorum."
           ],
           [
-            "I suspect the problem is related to the software.",
-            "Sorunun yazılımla ilgili olabileceğinden şüpheleniyorum."
+            "I suspect there's another reason behind his behaviour.",
+            "Bu davranışının arkasında başka bir neden olduğunu düşünüyorum."
           ],
           [
-            "She suspected that something was bothering him.",
-            "Bir şeyin onu rahatsız ettiğini düşünüyordu."
+            "I suspect the problem is related to the software, but I'm not sure yet.",
+            "Problemin yazılımdan kaynaklandığını düşünüyorum ama henüz emin değilim."
           ],
           [
-            "They suspected him of hiding something.",
-            "Bir şey sakladığından şüphelendiler."
+            "They suspected him of withholding information.",
+            "Onun bazı bilgileri sakladığından şüpheleniyorlardı."
           ],
           [
-            "I have a suspicion, but I need more evidence.",
-            "Bir şüphem var ama daha fazla kanıta ihtiyacım var."
+            "These data seem suspect to me.",
+            "Bu verilerin güvenilirliği bana şüpheli geliyor."
+          ],
+          [
+            "I suspect you already know the answer.",
+            "Sanırım cevabı zaten biliyorsun."
           ]
-        ]
+        ],
+        "prefix": "sub-",
+        "prefixMeaning": "Alt, aşağıdan yukarıya",
+        "base": "specere",
+        "baseMeaning": "Bakmak, görmek",
+        "latinForms": "suspicere (suspikere), suspectus (suspektus)",
+        "historical": "Gizlice veya kuşkuyla bakmak",
+        "forms": [
+          [
+            "Fiil",
+            "/səˈspekt/",
+            "Şüphelenmek, tahmin etmek",
+            "I suspect it."
+          ],
+          [
+            "İsim",
+            "/ˈsʌs.pekt/",
+            "Şüpheli kişi",
+            "A suspect."
+          ],
+          [
+            "Sıfat",
+            "/ˈsʌs.pekt/",
+            "Şüpheli, güvenilirliği tartışmalı",
+            "A suspect claim."
+          ]
+        ],
+        "source": "https://www.etymonline.com/word/suspect"
       },
       {
         "word": "Prospect",
         "meta": "İsim ve fiil · /ˈprɑː.spekt/ (isim, Amerikan İngilizcesi)",
-        "prefixes": [
-          "Pro: İleriye, öne doğru.",
-          "Specere: Bakmak."
-        ],
         "meaning": "Gelecek ihtimali, olası fırsatlar, geleceğe ilişkin beklentiler, bir şeyin gerçekleşme olasılığı.",
         "patterns": [
           [
             "Career prospects",
             "Kariyer olanakları"
+          ],
+          [
+            "Job prospects",
+            "İş bulma olanakları"
           ],
           [
             "Future prospects",
@@ -297,55 +422,95 @@ const families = [
             "Yeniden başlama ihtimali"
           ],
           [
-            "Improve your job prospects",
-            "İş bulma olanaklarını artırmak"
+            "Little prospect of success",
+            "Başarı ihtimalinin düşük olması"
           ],
           [
             "A promising prospect",
-            "Umut vadeden bir ihtimal veya aday"
+            "Umut vadeden bir aday veya ihtimal"
+          ],
+          [
+            "A sales prospect",
+            "Potansiyel müşteri"
+          ],
+          [
+            "Be excited about the prospect of...",
+            "Bir şeyin gerçekleşme ihtimalinden heyecan duymak"
           ]
         ],
-        "prompt": "Önünde duran olası hayatları düşün. Hangi yeni başlangıç seni heyecanlandırıyor? Hangi ihtimal seni düşündürüyor?",
+        "prompt": "Gelecekteki olanaklarını, gerçekleşmesini mümkün gördüğün bir durumu veya bir projenin başarı ihtimalini kendi Türkçe cümlelerinle anlat.",
         "id": "prospect",
-        "direction": "İleriye bakmak",
+        "direction": "Gelecekteki ihtimaller",
         "latin": "prospicere",
         "latinSay": "pro-spi-ke-re",
-        "scene": "Ufkun ötesi",
-        "lead": "Bir tepenin üstündesin. Aşağıda tek bir yol değil, ufka doğru uzanan birkaç yol görüyorsun.",
-        "origin": "Latince kökenindeki hareket ileriye ve uzağa bakmaktı. İngilizcede sözcük önce uzaktan görülen bir manzara, önünde açılan görüş alanı gibi anlamlarla kullanıldı. Sonra bu manzara geleceğin manzarasına dönüştü. Bugün bir ihtimal, fırsat ya da ileride karşılaşabileceğimiz koşullar için kullanılır. Bir iş olanağından söz ederken de yeni bir başlangıcın ihtimalini düşünürken de henüz gerçekleşmemiş bir manzaraya bakarız. Kelimenin içinde geleceğe doğru açılan bir görüş alanı vardır.",
-        "mind": "Kariyerinin bir kavşağında olduğunu hayal et. Önünde mevcut işinde ilerlemek, yeni bir alana yönelmek veya kendi projen üzerinde çalışmak gibi yollar olabilir. Bunların hangisinin gerçekleşeceğini bilmiyorsun ama bulunduğun noktadan bazı ihtimalleri görebiliyorsun. Beklenti ile arasındaki fark şudur: beklenti, olmasını öngördüğün şeydir; geleceğe ilişkin olanak ise önünde duran bir ihtimaldir. Bir ihtimal umut verici de olabilir, ürkütücü de. Önemli olan gerçekleşmiş olması değil, önünde bir olasılık olarak belirmesidir.",
-        "insight": "Gelecek tek bir sonuç değil; önünde açılan bir manzara.",
+        "origin": [
+          "Latince prospicere, ileriye bakmak ve uzakları gözlemek anlamlarına geliyordu. Bu fiilden türeyen prospectus ise uzaktan görülen manzarayı ve görüş alanını ifade ediyordu.",
+          "İngilizcede 15. yüzyıldan itibaren uzaklara bakma anlamında kullanılan sözcük, 17. yüzyılda zihinsel olarak geleceği değerlendirme, gelecekte gerçekleşebilecek olaylar ve karşılaşılabilecek fırsatlar gibi anlamlar kazandı.",
+          "19. yüzyılda maden arama faaliyetlerinde de kullanılmaya başladı. Daha sonra potansiyel müşteri veya aday gibi gelecekte değer taşıması mümkün kişileri ifade eden kullanımlar ortaya çıktı."
+        ],
+        "mind": [
+          "Prospect, gelecekte gerçekleşmesi mümkün olan bir durumu veya önündeki olanakları ifade eder.",
+          "Kariyerinde ilerleme ihtimalini, yeni bir işe girme olanağını, bir projenin başarılı olma olasılığını veya gelecekte karşılaşabileceğin bir durumu anlatabilirsin.",
+          "Kelimenin her zaman olumlu anlam taşıması gerekmez. İstemediğin bir olasılığı düşünürken de kullanabilirsin.",
+          "İş dünyasında henüz müşteriye dönüşmemiş ama müşteri olma potansiyeli taşıyan kişiler için de prospect kullanılır. Maden arama alanında ise fiil olarak arama ve araştırma anlamı taşır."
+        ],
+        "insight": "Gelecekteki ihtimaller ve olanaklar",
         "examples": [
           [
-            "I'm excited about the prospect of starting over.",
-            "Yeniden başlama ihtimali beni heyecanlandırıyor."
+            "I'm excited about the prospect of working in a new field.",
+            "Yeni bir alanda çalışma ihtimali beni heyecanlandırıyor."
           ],
           [
-            "Learning new skills can improve your career prospects.",
-            "Yeni beceriler öğrenmek kariyer olanaklarını geliştirebilir."
+            "This training could improve my career prospects.",
+            "Bu eğitim kariyer olanaklarımı geliştirebilir."
           ],
           [
-            "The prospect of moving abroad makes me nervous.",
-            "Yurt dışına taşınma ihtimali beni tedirgin ediyor."
+            "The prospect of starting over sometimes scares me.",
+            "Her şeye yeniden başlama ihtimali bazen beni korkutuyor."
           ],
           [
-            "Her future prospects look promising.",
-            "Gelecekteki olanakları umut verici görünüyor."
+            "Future prospects in this industry look promising.",
+            "Bu sektörde geleceğe ilişkin olanaklar oldukça umut verici."
           ],
           [
-            "I don't like the prospect of spending another year here.",
-            "Burada bir yıl daha geçirme ihtimali hoşuma gitmiyor."
+            "There is little prospect of the project succeeding under the current conditions.",
+            "Mevcut koşullarda projenin başarılı olma ihtimali düşük."
+          ],
+          [
+            "The company is looking for new sales prospects.",
+            "Şirket yeni potansiyel müşteriler arıyor."
           ]
-        ]
+        ],
+        "prefix": "pro-",
+        "prefixMeaning": "İleriye, öne doğru",
+        "base": "specere",
+        "baseMeaning": "Bakmak, görmek",
+        "latinForms": "prospicere (prospikere), prospectus (prospektus)",
+        "historical": "İleriye ve uzağa bakmak",
+        "compare": [
+          [
+            "Expect",
+            "Bir şeyin gerçekleşeceğini düşünüyorsun."
+          ],
+          [
+            "Prospect",
+            "Bir şeyin gerçekleşme ihtimali hakkında konuşuyorsun."
+          ]
+        ],
+        "source": "https://www.etymonline.com/word/prospect"
       }
     ],
-    "practice": "Her kelimeyle kendi hayatından 3–5 Türkçe cümle yaz. İngilizceye çevrilebilir basit cümleler kurmaya çalışma; normalde nasıl düşünüyorsan öyle yaz. Soyut, karmaşık veya kişisel düşünceler de olabilir.",
-    "review": "Beş kelimeyi birlikte kullanarak kısa bir konuşma hazırla. Sonra serbestçe tekrar et.",
+    "practice": "Her kelime için kendi hayatından üç ila beş Türkçe cümle yaz. Önce doğal İngilizce karşılığını düşün; sonra örnek kalıplardan yararlanarak cümlelerini İngilizce ifade etmeyi dene.",
+    "review": "Beş kelimeyi birlikte kullanarak kısa bir konuşma hazırla. Aynı kelimenin farklı anlamlarını da kullanmayı dene.",
     "story": [
-      "Bir an dur ve çevrene bak. Pencereden dışarı baktığında gördüğün dünya, karşındaki insanın gördüğüyle aynı mı? Bir şeyi fark etmek, bazen yalnızca gözlerini açmaktan çok daha fazlasıdır. Bu kelime ailesinin başlangıcında, insanın dünyayı gözlemlemesi gibi çok eski ve çok tanıdık bir hareket var.",
-      "Latince kökü bakmak, görmek, gözlemlemek anlamına geliyordu. Onun geçmişi ise binlerce yıl önceki Hint-Avrupa ana dilinde yeniden oluşturulan gözlemlemek anlamındaki bir köke kadar uzanıyor. Zaman içinde fiziksel olarak gözle görmek, zihnin bir şeyi fark etmesine ve değerlendirmesine de dönüştü.",
-      "Temel düşünce bakmak. Fakat nereye, nasıl ve ne amaçla baktığımız değiştikçe kelimenin anlamı da değişiyor. Bir olayın içinden bakabilirsin; bir insanı dikkate alabilir, henüz gerçekleşmemiş bir şeyi gözleyebilir, görünmeyen bir ihtimali sezebilir ya da ufka bakabilirsin. Şimdi aynı bakışın beş farklı biçimini keşfedelim."
+      "Bu kelime ailesinin geçmişi Latinceye, Latinceden de binlerce yıl öncesine, Hint-Avrupa ana diline kadar uzanıyor.",
+      "Dilbilimciler, farklı dillerdeki sözcükleri karşılaştırarak gözlemlemek anlamına gelen ortak bir kök belirlemişler: *spek-. Bu dilin yazılı kayıtları bulunmadığı için kökün biçimi dilbilimsel yöntemlerle yeniden oluşturulmuştur.",
+      "Bu kökten Latincede specere, yani bakmak, görmek ve spectare, yani gözlemek, seyretmek anlamındaki fiiller gelişmiştir. Eski Yunancada da aynı uzak kökenle ilişkili, bakma ve gözlemleme anlamını taşıyan sözcükler bulunur.",
+      "Latince, bu bakma eylemine çeşitli ön ekler ekleyerek yeni fiiller oluşturmuştur. Bu fiillerin bir kısmı zamanla fiziksel görmenin ötesine geçerek düşünme, değerlendirme, dikkate alma, bekleme ve şüphelenme gibi zihinsel eylemleri ifade etmeye başlamıştır.",
+      "İngilizcedeki spec, spect ve spic biçimleriyle karşılaşmamızın sebebi de bu tarihsel türeme sürecidir.",
+      "Temel düşünce bakmak. Fakat nereye, nasıl ve ne amaçla baktığımız değiştikçe kelimenin anlamı da değişiyor."
     ],
-    "reviewStory": "Yolculuğun başında yalnızca bakmak vardı. Şimdi aynı kökten doğan beş bakışı tanıyorsun. Bir olayın hangi açıdan görüldüğü, bir insanın değerinin fark edilmesi, beklenen bir olay, henüz doğrulanmamış bir ihtimal ve geleceğe doğru açılan yollar. Birbirine yakın ama aynı olmayan bu düşünceler, zihninde bir dünya oluşturuyor."
+    "reviewStory": "Beş kelimenin kökenindeki bakma eylemi ile günümüz İngilizcesindeki anlamları arasındaki bağlantıları karşılaştıralım.",
+    "source": "https://www.etymonline.com/word/*spek-"
   }
 ];

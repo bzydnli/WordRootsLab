@@ -25,64 +25,8 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html styles.css app.js data.js .nojekyll dist/
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Select narrator
-        id: narrator
-        env:
-          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-        run: |
-          if [ -n "$AZURE_SPEECH_KEY" ] && [ -n "$AZURE_SPEECH_REGION" ]; then
-            echo "engine=ahmet" >> "$GITHUB_OUTPUT"
-          else
-            echo "engine=antalia" >> "$GITHUB_OUTPUT"
-            echo "::notice::Azure Speech secrets have not been configured. Existing Turkish narrator retained."
-          fi
-      - name: Install local speech tools
-        if: steps.narrator.outputs.engine == 'antalia'
-        run: |
-          python -m pip install piper-tts==1.8.0 "git+https://github.com/ozguradmin/ahenk-turkish-tts.git@a27c48e65cf4dcee553f52ede6aa3c8227c8586a"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-      - name: Cache speech model and rendered audio
-        if: steps.narrator.outputs.engine == 'antalia'
-        uses: actions/cache@v4
-        with:
-          path: |
-            .voice
-            dist/audio
-          key: antalia-v1-${{ hashFiles('data.js', 'app.js', 'scripts/generate-audio.py', 'scripts/export-audio.cjs') }}
-          restore-keys: antalia-v1-
-      - name: Download Antalia model
-        if: steps.narrator.outputs.engine == 'antalia'
-        run: |
-          mkdir -p .voice
-          base="https://huggingface.co/ozgurguler/piper-tr-antalia-medium/resolve/22b2a016887632416c2a5fb2de515c3957077e47"
-          for file in tr_TR-antalia-medium.onnx tr_TR-antalia-medium.onnx.json; do
-            if [ ! -s ".voice/$file" ]; then
-              curl --fail --location --retry 3 "$base/$file" -o ".voice/$file"
-            fi
-          done
-      - name: Export Turkish narration
-        run: node scripts/export-audio.cjs audio-input.json
-      - name: Generate Turkish narration (existing narrator)
-        if: steps.narrator.outputs.engine == 'antalia'
-        run: python scripts/generate-audio.py
-      - name: Cache Ahmet Neural audio
-        if: steps.narrator.outputs.engine == 'ahmet'
-        uses: actions/cache@v4
-        with:
-          path: dist/audio
-          key: ahmet-v1-${{ hashFiles('data.js', 'app.js', 'scripts/generate-azure-audio.py', 'scripts/export-audio.cjs') }}
-          restore-keys: ahmet-v1-
-      - name: Generate Turkish narration (Ahmet Neural)
-        if: steps.narrator.outputs.engine == 'ahmet'
-        env:
-          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-        run: python scripts/generate-azure-audio.py
+          node --check app.js
+          node --check data.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true
