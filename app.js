@@ -196,15 +196,15 @@ const contexts={
  ]
 };
 function usage(w){
- const item=contexts[w.id];
+ const item=(w.context||contexts[w.id]);
  if(!item)return '';
  const [tr,s,a,b,note]=item;
  const opts=[a,b];if(w.id.charCodeAt(1)%2)opts.reverse();
  return '<aside class="usage"><small>BAĞLAMDA DENE</small><p>'+esc(tr)+'</p><strong lang="en">'+esc(s)+'</strong><div>'+opts.map(t=>'<button type="button" class="pick" data-answer="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><div id="why" role="status"></div></aside>'
 }
 function wireUsage(w){
- if(!contexts[w.id])return;
- const [,s,a,,note]=contexts[w.id];
+ if(!(w.context||contexts[w.id]))return;
+ const [,s,a,,note]=(w.context||contexts[w.id]);
  document.querySelectorAll('.pick').forEach(btn=>btn.onclick=()=>{
  const ok=btn.dataset.answer===a,full=s.replace('___',a);
  document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
@@ -220,7 +220,7 @@ const motifs=[
 ];
 function familyTile(f,i){
  const n=doneCount(f);
- return '<a class="tile" href="'+route(f)+'"><div class="tile-top"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+motifs[i%5]+'</svg><span>0'+(i+1)+' / '+allWords(f).length+' kelime</span><b>↗</b></div><h3>'+esc(f.name)+'</h3><p>'+esc(f.meaning)+'</p><div class="samples">'+f.words.slice(0,3).map(w=>esc(w.word)).join(' · ')+'</div><div class="meter">'+allWords(f).map(w=>'<i class="'+(done(f,w)?'read':'')+'"></i>').join('')+'</div><small>'+n+' / '+allWords(f).length+' kelime tamamlandı</small></a>'
+ return '<div class="family-entry"><a class="tile" href="'+route(f)+'"><div class="tile-top"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+motifs[i%5]+'</svg><span>0'+(i+1)+' / '+allWords(f).length+' kelime</span><b>↗</b></div><h3>'+esc(f.name)+'</h3><p>'+esc(f.meaning)+'</p><div class="samples">'+f.words.slice(0,3).map(w=>esc(w.word)).join(' · ')+'</div><div class="meter">'+allWords(f).map(w=>'<i class="'+(done(f,w)?'read':'')+'"></i>').join('')+'</div><small>'+n+' / '+allWords(f).length+' kelime tamamlandı</small></a>'+familyExplore(f)+'</div>'
 }
 function arbor(f){
  const ends=[[302,65],[116,139],[478,146],[110,302],[489,304]];
@@ -289,10 +289,16 @@ function compareList(w){return w.compare?'<div class="compare-list">'+w.compare.
 function formList(w){return w.forms?'<div class="compare-list">'+w.forms.map(p=>'<div class="compare-item"><div><b>'+esc(p[0])+' · '+esc(p[1])+'</b>'+soundButton(p[3])+'</div><p>'+esc(p[2])+'</p></div>').join('')+'</div>':''}
 function practiceArea(prompt){return paragraph(prompt)+'<textarea class="notes" id="notes" aria-label="Kendi Türkçe cümlelerin" placeholder="Kendi Türkçe cümlelerini buraya yaz…"></textarea><div class="note-actions"><button class="outline" id="copyNotes">Cümleleri kopyala</button><span class="micro">Notların bu cihazda saklanır.</span></div><div id="privateTranslation"></div>'}
 function linkedWords(f,w){const words=allWords(f).filter(x=>x.id!==w.id && (w.relatedText||'').toLowerCase().includes(x.word.toLowerCase()));return (w.relatedText?rich(w.relatedText):'')+(words.length?'<div class="chips">'+words.map(x=>'<a class="chip" href="'+route(f,x)+'">'+esc(x.word)+'</a>').join('')+'</div>':'')+familyExplore(f)}
+function meaningNotes(w){
+ const contrast=contexts[w.id];
+ const compare=(!w.compare&&!w.comparison&&contrast)?compareList({compare:[[contrast[2]+' or '+contrast[3],contrast[4]]]}):compareList(w);
+ const thoughts=w.examples.filter((_,i)=>i%2===0).slice(0,4).map(([,tr])=>'<li>'+esc(tr)+'</li>').join('');
+ return compare+'<details class="story-english"><summary>Türkçede nasıl söylerim?</summary><div class="english-body"><ul>'+thoughts+'</ul></div></details>'
+}
 function wordSteps(f,w){
  return [
  section('Kelimenin gelişimi',prefixCard(w)+paragraphs(w.origin)+englishReveal(w.originEn,false)+sourceLink(w.source),[],{art:flowArt(w),caption:w.id==='perspective'?'Doğrusal perspektif: nesnelerin görünümü uzaklığa ve bakış noktasına göre değişir.':'Tarihsel anlamdan günümüz anlamlarına'}),
- section('Anlam ve bağlam',paragraphs(w.mind)+englishReveal(w.mindEn)+compareList(w)+formList(w)+rich(w.comparison)+(w.contrast?'<div class="contrast-example">'+paragraph(w.contrast[1])+'<div class="example-en"><strong lang="en">'+esc(w.contrast[0])+'</strong>'+soundButton(w.contrast[0])+'</div></div>':'')+(w.detail?'<div class="detail-block">'+rich(w.detail)+'</div>':''),[]),
+ section('Anlam ve bağlam',paragraphs(w.near?w.mind.slice(0,-1):w.mind)+(w.near?'<p><strong lang="en">'+esc(w.near)+'</strong> · '+esc(w.mind.at(-1))+'</p>':'')+englishReveal(w.mindEn)+meaningNotes(w)+formList(w)+rich(w.comparison)+(w.contrast?'<div class="contrast-example">'+paragraph(w.contrast[1])+'<div class="example-en"><strong lang="en">'+esc(w.contrast[0])+'</strong>'+soundButton(w.contrast[0])+'</div></div>':'')+(w.detail?'<div class="detail-block">'+rich(w.detail)+'</div>':''),[]),
  section('Kullanım kalıpları',bilingualList(w.patterns),[]),
  section('Cümle içinde kullanım',usage(w)+exampleList(w.examples)+rich(w.exampleNotes),[],{caption:'Önce Türkçe cümleyi oku, İngilizcesini düşün ve ardından karşılığını aç.'}),
  section('Kendi cümlelerini kur',practiceArea(w.prompt),[],{practice:true}),
@@ -301,7 +307,7 @@ function wordSteps(f,w){
 }
 const reviewRoute=f=>route(f)+'/review';
 function readings(f){
- const terms=allWords(f).map(w=>w.id).concat(({'spec-spect':['expectations','expected','spectators'],'tend-tens-tent':['intensifies','extended','tend'],'vert-vers':['diverted','converted'],'pon-pos-posit':['exposed','postponing'],'tract':['attracted','distracted','extracted']})[f.id]||[]);
+ const terms=allWords(f).flatMap(({id})=>[id,id+'s',id+'ed',id+'ing',...(id.endsWith('e')?[id+'d',id.slice(0,-1)+'ing']:[])]).concat(({'spec-spect':['expectations','expected','spectators'],'tend-tens-tent':['intensifies','extended','tend'],'vert-vers':['diverted','converted'],'pon-pos-posit':['exposed','postponing'],'tract':['attracted','distracted','extracted']})[f.id]||[]);
  const rx=new RegExp('\\b('+terms.join('|')+')\\b','gi');
  return (f.readings||[]).map(([title,enText,tr])=>{
  const spoken=enText.split('~').map(x=>x.replace(/^[AB]: /,'')).join(' ');
@@ -359,13 +365,18 @@ function updateUI(){if(!playing)document.querySelectorAll('.listen').forEach(b=>
 function setStatus(t){if($('voiceStatus'))$('voiceStatus').textContent=t}
 function stop(){serial++;if(synth)synth.cancel();playing=false;updateUI()}
 function showSection(i,scroll=true){put('chapter:'+last,i);active=i;shown=Math.max(shown,i);updateUI();if(scroll)(activePage.review?document.querySelector('.story-shell'):document.querySelector('.chapter-nav')||$('step-'+i))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
-function jumpStep(i){stop();setStatus('');showSection(i)}
+function jumpStep(i){stop();setStatus('');showSection(i);
+ if(activePage?.review){
+ const href=reviewRoute(activePage.f)+(i===2?'/life':'');
+ if(location.hash!==href)window.history?.replaceState(null,'',href)
+ }
+}
 function voiceList(){voices=synth?synth.getVoices():[];const enEl=$('enVoice'),ls=voices.filter(v=>v.lang.toLowerCase().startsWith('en'));enEl.innerHTML='<option value="">Varsayılan İngilizce ses</option>'+ls.map(v=>'<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' · '+esc(v.lang)+'</option>').join('');enEl.value=ls.some(v=>v.voiceURI===prefs.en)?prefs.en:'';$('rate').value=String(prefs.rate)}
 function chooseVoice(){return voices.find(v=>v.voiceURI===prefs.en&&v.lang.toLowerCase().startsWith('en'))||voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'))}
 function preview(chunks){stop();const token=serial;const text=chunks.filter(c=>c.lang==='en-US').map(c=>c.text).join(' ');if(!text)return;if(!synth||!window.SpeechSynthesisUtterance){toast('Tarayıcı İngilizce telaffuzu desteklemiyor.');return}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=Number(prefs.rate)||.95;const voice=chooseVoice();if(voice)u.voice=voice;playing=true;updateUI();setStatus('İngilizce telaffuz…');u.onend=()=>{if(token!==serial)return;playing=false;updateUI();setStatus('')};u.onerror=e=>{if(token!==serial)return;playing=false;updateUI();setStatus('');if(e.error!=='canceled'&&e.error!=='interrupted')toast('İngilizce telaffuz oynatılamadı. Ses ayarlarını kontrol et.')};synth.speak(u)}
 document.addEventListener?.('click',e=>{const m=$('wordMenu');if(m?.open&&!m.contains(e.target))m.open=false});
 document.addEventListener?.('keydown',e=>{if(e.key==='Escape'&&$('wordMenu'))$('wordMenu').open=false});
-function render(){stop();activePage=null;practiceContext=null;let p=location.hash.replace(/^#\/?/,'').split('/');$('navHome').classList.toggle('active',!p[0]);$('navLibrary').classList.toggle('active',!!p[0]&&p[0]!=='connections');$('navConnections').classList.toggle('active',p[0]==='connections');if(p[0]==='personal'){renderPersonal();window.scrollTo(0,0);return}if(p[0]==='connections'){renderConnections();window.scrollTo(0,0);return}if(p[0]==='root'){let f=families.find(x=>x.id===p[1]);if(f){if(p[2]==='explore'){renderExplore(f);window.scrollTo(0,0);return}const w=p[2]?allWords(f).find(x=>x.id===p[2]):null;if(!p[2]||w||p[2]==='review'){renderLesson(f,w,p[2]==='review');if(p[2]==='review'&&p[3]==='life'){showSection(2,false);window.history?.replaceState(null,'',reviewRoute(f))}window.scrollTo(0,0);return}}}if(p[0]==='library')renderLibrary();else renderHome();window.scrollTo(0,0)}
+function render(){stop();activePage=null;practiceContext=null;let p=location.hash.replace(/^#\/?/,'').split('/');$('navHome').classList.toggle('active',!p[0]);$('navLibrary').classList.toggle('active',!!p[0]&&p[0]!=='connections');$('navConnections').classList.toggle('active',p[0]==='connections');if(p[0]==='personal'){renderPersonal();window.scrollTo(0,0);return}if(p[0]==='connections'){renderConnections();window.scrollTo(0,0);return}if(p[0]==='root'){let f=families.find(x=>x.id===p[1]);if(f){if(p[2]==='explore'){renderExplore(f);window.scrollTo(0,0);return}const w=p[2]?allWords(f).find(x=>x.id===p[2]):null;if(!p[2]||w||p[2]==='review'){renderLesson(f,w,p[2]==='review');if(p[2]==='review'&&p[3]==='life'){showSection(2,false)}window.scrollTo(0,0);return}}}if(p[0]==='library')renderLibrary();else renderHome();window.scrollTo(0,0)}
 function applyTheme(theme){document.documentElement.dataset.appearance=theme;put('appearance',theme);$('themeToggle').textContent=theme==='dark'?'☀ Açık':'☾ Koyu';$('themeToggle').setAttribute('aria-pressed',String(theme==='dark'));$('themeToggle').setAttribute('aria-label',theme==='dark'?'Açık temaya geç':'Koyu temaya geç')}
 $('themeToggle').onclick=()=>applyTheme(document.documentElement.dataset.appearance==='dark'?'light':'dark');applyTheme(get('appearance','light')==='dark'?'dark':'light');
 $('openSettings').onclick=()=>{stop();voiceList();$('settings').showModal()};
