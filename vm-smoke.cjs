@@ -80,3 +80,27 @@ for(const f of data){
  assert.equal(get('nextStory'),null);
 }
 console.log('PASS 91 readings in context, 5 final words, old links, notes');
+ctx.location.hash='#/';
+vm.runInContext('render()',ctx);
+assert(get('app').innerHTML.includes('id="half"'));
+assert(!get('app').innerHTML.split('class="wrap collection"')[0].includes('SPECT'));
+let links=0;
+for(const f of data){
+ ctx.location.hash='#/root/'+f.id;vm.runInContext('render()',ctx);
+ const count=vm.runInContext('treeGroups(activePage.f).length',ctx);
+ const first=get('branches').innerHTML,words=[...f.words,...f.extra],seen=new Set();
+ for(let i=0;i<count;i++){
+  const svg=get('branches').innerHTML;
+  const labels=Array.from(svg.matchAll(/data-word="([^"]+)"/g),x=>x[1]);
+  assert(labels.length>0&&labels.length<=5);
+  for(const id of labels){
+   assert(svg.includes('href="#/root/'+f.id+'/'+id+'"'));
+   assert(!seen.has(id));seen.add(id);links++
+  }
+  if(count>1)get('treeNext').onclick();
+ }
+ assert.equal(first,get('branches').innerHTML);
+ assert(words.every(w=>seen.has(w.id)));
+ if(count>1){get('treePrev').onclick();assert.notEqual(first,get('branches').innerHTML)}
+}
+console.log('PASS: permanent atlas, all family tree links and paging',links);

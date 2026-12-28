@@ -13,10 +13,107 @@ function nice(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function done(f,w){return !!completed[route(f,w)]}
 const allWords=f=>[...f.words,...(f.extra||[])];
 function doneCount(f){return allWords(f).filter(w=>done(f,w)).length}
-function map(f,links=false){
- const n=f.words.length,W=620,H=390,cx=310,cy=195,rx=224,ry=138;
- const ps=f.words.map((w,i)=>{let a=-Math.PI/2+2*Math.PI*i/n;return {w,x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a)}});
- return '<svg class="root-map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(f.name+' kelime ailesi')+'"><ellipse class="orbit" cx="310" cy="195" rx="224" ry="138"/><ellipse class="orbit" cx="310" cy="195" rx="154" ry="100"/>'+ps.map(p=>'<line class="map-line" x1="310" y1="195" x2="'+p.x+'" y2="'+p.y+'"/>').join('')+'<circle class="center" cx="310" cy="195" r="77"/><text class="center-title" style="font-size:'+(f.name.length>14?14:f.name.length>9?17:21)+'px" x="310" y="190" text-anchor="middle">'+esc(f.name)+'</text><text class="center-meaning" x="310" y="214" text-anchor="middle">'+esc(f.meaning.split(',')[0])+'</text>'+ps.map(p=>{const core='<rect x="'+(p.x-88)+'" y="'+(p.y-29)+'" width="176" height="58" rx="14"/><text x="'+p.x+'" y="'+(p.y-3)+'" text-anchor="middle">'+esc(p.w.word)+'</text><text class="direction" x="'+p.x+'" y="'+(p.y+15)+'" text-anchor="middle">'+esc(p.w.id==='respect'?'Saygı, dikkate alma':p.w.id==='suspect'?'Şüphe, tahmin':p.w.id==='prospect'?'Gelecek olanakları':p.w.direction)+'</text>';return links?'<a class="node" data-theme="'+esc(f.id)+'" data-word="'+esc(p.w.id)+'" href="'+route(f,p.w)+'" aria-label="'+esc(p.w.word)+' kelimesine git">'+core+'</a>':'<g class="node" data-theme="'+esc(f.id)+'" data-word="'+esc(p.w.id)+'">'+core+'</g>'}).join('')+'</svg>';
+// A common illustrated plate for the atlas and every root family.
+function woodland(art,label,interactive=false){
+ const sparks=[[56,101,7],[126,48,4],[534,71,9],[494,39,4],[557,244,6],[86,297,6],[34,228,4],[475,326,5],[170,91,5],[405,86,4]];
+ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="woodland" viewBox="0 0 600 430" role="${interactive?'group':'img'}" aria-label="${esc(label)}">
+ <defs>
+ <radialGradient id="canopy" cy=".4" r=".73"><stop stop-color="#507966"/><stop offset=".7" stop-color="#31584b"/><stop offset="1" stop-color="#214438"/></radialGradient>
+ <linearGradient id="paper"><stop stop-color="#fcf2ca"/><stop offset=".72" stop-color="#fffbe9"/><stop offset="1" stop-color="#ceb987"/></linearGradient>
+ <linearGradient id="bark"><stop stop-color="#c0965b"/><stop offset=".52" stop-color="#f3d89a"/><stop offset="1" stop-color="#d0ad70"/></linearGradient>
+ <g id="leaflet"><path d="M0 0Q-22-17 0-42Q21-14 0 0"/><path d="M0 0Q-3-14 0-36M-1-10L6-19M-1-16L-7-24" stroke="#214c40" opacity=".68" stroke-width="1.1" fill="none"/></g>
+ <g id="twig"><path d="M0 0Q7-22 0-53" fill="none" stroke="#e4d7a1" stroke-width="2"/>
+ <use xlink:href="#leaflet" transform="translate(2 -10) rotate(-58) scale(.94)" fill="#a6cba1"/>
+ <use xlink:href="#leaflet" transform="translate(3 -24) rotate(52) scale(.85)" fill="#d3df9e"/>
+ <use xlink:href="#leaflet" transform="translate(3 -34) rotate(-42) scale(.7)" fill="#73b197"/>
+ <use xlink:href="#leaflet" transform="translate(1 -49) rotate(8) scale(.83)" fill="#ebdfa5"/></g>
+ <g id="star"><path fill="#f9df9b" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"/></g>
+ </defs>
+ <rect width="600" height="430" fill="url(#canopy)"/>
+ <g fill="none" stroke="#dfe7bf" stroke-width=".9" opacity=".33"><circle cx="300" cy="217" r="188"/><circle cx="300" cy="217" r="197" stroke-dasharray="1 6"/><ellipse cx="300" cy="217" rx="266" ry="127" transform="rotate(-13 300 217)" stroke-dasharray="2 5"/></g>
+ ${Array.from({length:86},(_,i)=>`<circle cx="${(i*197)%570+15}" cy="${(i*i*23+11*i)%396+17}" r="${i%3===0?1.45:.85}" fill="#f7e8b4" opacity=".48"/>`).join('')}
+ ${sparks.map(([x,y,r])=>`<use xlink:href="#star" transform="translate(${x} ${y}) scale(${r/7})"/>`).join('')}
+ ${art}</svg>`
+}
+function sprigs(points){
+ return points.map(([x,y,angle,size])=>`<use xlink:href="#twig" transform="translate(${x} ${y}) rotate(${angle}) scale(${size})"/>`).join('')
+}
+function branches(paths){
+ return paths.map(([width,d])=>`<path d="${d}" stroke="#e8d096" stroke-width="${width}" stroke-linecap="round" fill="none"/>`).join('')
+}
+function atlasTree(){
+ const side=`
+ <path d="M306 299C275 250 308 220 258 199Q219 184 216 147C229 188 259 175 288 206Q278 169 291 147C283 204 316 235 306 299" fill="url(#bark)"/>
+ ${branches([[6,'M296 254C275 214 202 276 156 192'],[4,'M242 235Q215 224 204 197'],[3,'M193 230Q169 235 135 222'],[4,'M268 199Q201 212 164 159'],[3,'M216 181Q193 154 210 126'],[3,'M288 173Q239 165 247 110'],[2,'M274 164Q263 116 288 99']])}
+ ${sprigs([[145,225,-78,.77],[164,205,-59,1],[160,203,-13,.65],[182,227,-112,.65],[201,194,-51,.76],[203,193,4,.7],[217,165,-44,.95],[209,141,-6,.83],[235,185,2,.61],[249,138,-34,.91],[249,115,1,.77],[266,157,6,.68],[281,109,-9,.65],[211,233,-12,.59],[237,238,-119,.8],[262,234,-48,.68],[134,214,-33,.6]])}
+ <g fill="#f4ce7b"><circle cx="176" cy="132" r="5"/><circle cx="115" cy="182" r="4"/><circle cx="240" cy="90" r="4"/><circle cx="203" cy="251" r="4"/></g>
+ <path d="M301 325Q278 363 219 360T99 385M272 347Q258 378 204 396M247 360Q206 371 177 389M180 365Q147 357 116 369M298 341Q291 385 260 403M285 373L257 381M235 379L225 399M148 369Q136 377 134 391M219 360Q211 350 196 352M234 385Q218 382 208 389M266 354Q249 352 243 345" stroke="#dfbd7c" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M300 336C246 291 171 337 81 298L101 279Q205 304 300 318Z" fill="#183931" stroke="#dfbc7e" stroke-width="4"/>
+ <path d="M300 330C240 280 187 332 92 293L113 269L300 311Z" fill="#e5c992"/>
+ <path d="M300 324C241 276 183 323 103 287L140 258Q204 282 300 305Z" fill="#fff5d4" stroke="#b59e69"/>
+ <path d="M300 319C235 270 198 314 118 279L156 244C201 273 252 241 300 296Z" fill="url(#paper)"/>
+ ${[0,1,2,3].map(i=>`<path d="M${150-i*5} ${255+i*6}C195 ${275+i*6} 236 ${257+i*6} 274 ${284+i*6}" fill="none" stroke="#ad986a" opacity=".52"/>`).join('')}`;
+ return woodland(`<g id="half">${side}</g><use xlink:href="#half" transform="translate(600 0) scale(-1 1)"/>
+ <path fill="url(#bark)" d="M273 295C315 251 274 216 303 158C299 217 335 241 319 282L333 294L300 316Z"/>
+ ${branches([[4,'M303 210Q327 160 301 101'],[2,'M302 317Q291 356 303 391L300 413M303 388L318 402']])}
+ ${sprigs([[302,141,0,1.03],[303,167,-37,.65],[315,163,28,.78],[305,212,15,.74]])}
+ <use xlink:href="#star" transform="translate(300 36) scale(1.4)"/>`,'Açık bir kitabın sayfalarından yükselen, altından kökleri uzanan bir ağaç')
+}
+function treeGroups(f){
+ const list=allWords(f),groups=[];
+ for(const word of list){
+  const kind=word.kind||'main',last=groups.at(-1);
+  if(!last||last.kind!==kind)groups.push({kind,words:[]});
+  groups.at(-1).words.push(word)
+ }
+ return groups.flatMap(({kind,words})=>{
+  const pages=[];
+  for(let i=0;i<words.length;){
+   const left=words.length-i,n=Math.ceil(left/Math.ceil(left/5));
+   pages.push({kind,words:words.slice(i,i+n)});i+=n
+  }
+  return pages
+ })
+}
+function familyTree(f,group){
+ const {words,kind}=group;
+ const slots=[[0],[1,2],[0,1,2],[1,2,3,4],[0,1,2,3,4]][words.length-1];
+ const nodes=words.map((w,i)=>{
+  const [x,y]=[[300,55],[127,129],[473,129],[127,238],[473,238]][slots[i]];
+  const size=Math.min(28,Math.floor(330/w.word.length));
+  return `<a href="${route(f,w)}" data-word="${esc(w.id)}" aria-label="${esc(w.word)} kelimesine git" transform="translate(${x} ${y})"><rect x="-110" y="-32" width="220" height="64" rx="32" fill="#fffbed"/><text y="9" fill="#213f34" font-family="Georgia,serif" font-size="${size}" text-anchor="middle">${esc(w.word)}</text></a>`
+ }).join('');
+ const side=`
+ ${words.length<4?branches([[3,'M202 240Q149 231 107 247M164 239Q165 244 178 250M219 241L200 257']])+sprigs([[150,239,-69,.67],[197,240,-65,.68]]):''}
+ ${branches([[6,'M300 255Q286 218 220 182L153 137'],[5,'M302 289Q280 248 194 240'],[3,'M283 222Q247 155 240 112'],[3,'M254 202Q209 204 162 190'],[3,'M280 251Q255 202 213 214'],[3,'M300 160Q282 137 250 121'],[3,'M300 357Q288 388 226 381T113 407'],[2,'M248 381Q205 394 197 414M291 370Q263 392 263 416M176 389Q164 387 143 381M201 382Q176 398 168 413']])}
+ ${sprigs([[162,190,-84,.83],[242,131,-22,.87],[228,198,-34,.65],[278,232,-5,.7],[284,263,-39,.56],[178,250,-132,.88],[107,247,-146,.96],[200,257,-149,.69],[291,162,-19,.62]])}`;
+ const art=`<g id="bough">${side}</g><use xlink:href="#bough" transform="translate(600 0) scale(-1 1)"/>
+ <path fill="url(#bark)" d="M275 323Q309 258 296 208Q287 148 300 62Q304 170 311 197Q304 271 326 323Z"/>
+ ${branches([[3,'M300 364Q307 390 294 417']])}
+ ${slots.includes(0)?'':sprigs([[299,103,0,.98]])}
+ <rect x="144" y="314" width="312" height="60" rx="30" fill="#f4e1ac"/>
+ <text x="300" y="352" fill="#234538" font-family="Georgia,serif" font-size="24" font-weight="bold" text-anchor="middle">${esc(f.name)}</text>
+ ${nodes}`;
+ return woodland(art,f.name+' kelime ağacı',true)
+}
+function treePanel(f){
+ const groups=treeGroups(f);
+ return '<div class="tree-panel"><div id="branches">'+familyTree(f,groups[0])+'</div>'+(groups.length>1?'<div class="tree-pager"><button type="button" id="treePrev" aria-label="Önceki dallar">←</button><span id="treeCount" aria-live="polite"></span><button type="button" id="treeNext" aria-label="Sonraki dallar">→</button></div>':'')+'</div>'
+}
+function wireTree(f){
+ const groups=treeGroups(f);
+ if(groups.length<2||!$('treeNext'))return;
+ let index=0;
+ const labels={main:'İlk kelimeler',related:'Kök ailesi',distant:'Uzak akrabalar',convergent:'Anlam yakınlığı'};
+ function show(i){
+  index=(i+groups.length)%groups.length;
+  const group=groups[index];
+  $('branches').innerHTML=familyTree(f,group);
+  $('treeCount').textContent=(labels[group.kind]||'Kelimeler')+' · '+(index+1)+' / '+groups.length;
+ }
+ $('treePrev').onclick=()=>show(index-1);
+ $('treeNext').onclick=()=>show(index+1);
+ show(0)
 }
 const contexts={
  "perspective": [
@@ -222,18 +319,9 @@ function familyTile(f,i){
  const n=doneCount(f);
  return '<div class="family-entry"><a class="tile" href="'+route(f)+'"><div class="tile-top"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+motifs[i%5]+'</svg><span>0'+(i+1)+' / '+allWords(f).length+' kelime</span><b>↗</b></div><h3>'+esc(f.name)+'</h3><p>'+esc(f.meaning)+'</p><div class="samples">'+f.words.slice(0,3).map(w=>esc(w.word)).join(' · ')+'</div><div class="meter">'+allWords(f).map(w=>'<i class="'+(done(f,w)?'read':'')+'"></i>').join('')+'</div><small>'+n+' / '+allWords(f).length+' kelime tamamlandı</small></a>'+familyExplore(f)+'</div>'
 }
-function arbor(f){
- const ends=[[302,65],[116,139],[478,146],[110,302],[489,304]];
- const stems=['M302 213 Q326 146 302 65','M302 213 C247 185 230 118 116 139','M302 213 C352 180 380 116 478 146','M302 213 Q213 308 110 302','M302 213 Q368 302 489 304'];
- let leaves='';
- for(const [x,y,a,s] of [[217,155,-84,.95],[248,179,-150,.75],[320,130,-25,1],[303,119,-154,.72],[377,157,-74,.8],[405,146,-26,.9],[423,144,45,.75],[166,140,-128,.75],[187,140,64,.84],[202,285,-112,1],[174,294,142,.84],[234,266,82,.72],[360,267,114,.91],[390,282,-58,.92],[426,295,45,.82],[311,333,-42,.94],[297,360,-142,.8]]){
- leaves+='<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"><path d="M0 0Q20 -24 58 0Q32 22 0 0" fill="'+(x%2?'#c4e1c6':'#e0e9bc')+'"/><path d="M0 0H52M16 0L27 -8M25 0L36 7M33 0L41 -5" stroke="#557861" fill="none"/></g>'
- }
- return '<svg class="arbor" viewBox="0 0 600 410" role="group" aria-label="Etkileşimli kelime ağacı"><g fill="none" stroke="#f2f9ed" opacity=".2"><circle cx="302" cy="214" r="176" stroke-dasharray="2 6"/><ellipse cx="302" cy="214" rx="271" ry="126"/><circle cx="302" cy="214" r="114"/></g><g stroke="#e3edd3" stroke-width="2.6" fill="none"><path d="M295 404C278 342 331 291 302 213"/>'+stems.map(d=>'<path d="'+d+'"/>').join('')+'</g>'+leaves+[[74,213],[513,227],[183,71],[437,354],[265,324],[386,79]].map(([x,y])=>'<path transform="translate('+x+' '+y+')" fill="#f9edbc" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9"/>').join('')+'<a href="'+route(f)+'"><circle cx="302" cy="213" r="63" fill="#f3e6b7"/><circle cx="302" cy="213" r="57" fill="none" stroke="#a39861"/><text x="302" y="212" font-size="26" fill="#294639" font-weight="bold">SPECT</text><text x="302" y="235" font-size="17" fill="#294639">bakmak</text></a>'+f.words.map((w,i)=>'<a href="'+route(f,w)+'" transform="translate('+ends[i].join(' ')+')"><rect x="-84" y="-24" width="168" height="48" rx="24" fill="#fbfcf2"/><text y="7" font-size="22" fill="#294639">'+esc(w.word)+'</text></a>').join('')+'</svg>'
-}
 function renderHome(){
- const f=families.find(x=>x.id==='spec-spect'),resume=last&&last.startsWith('#/root/');
- $('app').innerHTML='<section class="wrap opening"><div class="intro"><span class="folio">İNGİLİZCE KELİME ATLASI</span><h1>Kelimelerin<br><em>köklerine in.</em></h1><p>“Bakmak” ile “saygı duymak” arasında nasıl bir bağ var? <i>Respect</i> ile <i>perspective</i> kelimelerinin ortak kökten nasıl farklılaştığını keşfet.</p><div class="start"><a href="'+esc(resume?last:route(f))+'">'+(resume?'Kaldığın yerden devam et':'SPECT ile başla')+' <span>→</span></a><a href="#/library">Kütüphaneyi aç</a></div></div><div class="plate">'+arbor(f)+'</div></section><section class="wrap collection"><div><h2>Kelime aileleri</h2><span>'+families.length+' kök ailesi · '+families.reduce((n,r)=>n+allWords(r).length,0)+' kelime</span></div><div class="tiles">'+families.map(familyTile).join('')+'</div></section>'
+ const f=families[0],resume=last&&last.startsWith('#/root/');
+ $('app').innerHTML='<section class="wrap opening"><div class="intro"><span class="folio">İNGİLİZCE KELİME ATLASI</span><h1>Kelimelerin<br><em>köklerine in.</em></h1><p>Bir kök seç. Aynı kökten gelen İngilizce kelimelerin zamanla nasıl farklı anlamlar kazandığını keşfet. Sonra onları günlük konuşmalarda dinle.</p><div class="start"><a href="'+esc(resume?last:route(f))+'">'+(resume?'Kaldığın yerden devam et':'Keşfe başla')+' <span>→</span></a><a href="#/library">Kütüphaneyi aç</a></div></div><div class="plate">'+atlasTree()+'</div></section><section class="wrap collection"><div><h2>Kelime aileleri</h2><span>'+families.length+' kök ailesi · '+families.reduce((n,r)=>n+allWords(r).length,0)+' kelime</span></div><div class="tiles">'+families.map(familyTile).join('')+'</div></section>'
 }
 const searchNormalize=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const searchMatches=(tokens,values)=>{const haystack=searchNormalize(values.flat(Infinity).filter(v=>v!=null).join(' '));return tokens.every(t=>haystack.includes(t))};
@@ -267,7 +355,7 @@ function englishReveal(text,listen=true){if(!text)return '';return '<details cla
 function rich(raw){if(!raw)return '';const out=[];const inline=t=>esc(t).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');let table=[];const flush=()=>{if(table.length){out.push('<div class="rich-table">'+table.map(row=>'<div class="rich-row">'+row.map(t=>'<span>'+inline(t)+'</span>').join('')+'</div>').join('')+'</div>');table=[]}};for(const l of raw.split('\n')){const v=l.trim();if(!v)continue;if(v.startsWith('|')){const cells=v.slice(1,-1).split('|').map(x=>x.trim());if(!cells.every(c=>/^[-: ]+$/.test(c)))table.push(cells);continue}flush();if(v.startsWith('#'))out.push('<h3>'+inline(v.replace(/^#+\s*/,''))+'</h3>');else out.push('<p>'+inline(v.replace(/^- /,'• '))+'</p>')}flush();return out.join('')}
 function familyExplore(f){return '<a class="outline explore-link" href="'+lifeRoute(f)+'">Yaşamın İçinden · '+f.readings.length+' metin</a>'}
 function rootSteps(f){
- return [section('Kökün geçmişi','<div class="latin-inline"><b>'+esc(f.rootForms)+'</b></div>'+paragraphs(f.story)+englishReveal(f.storyEn,false)+sourceLink(f.source)+familyExplore(f),[],{art:map(f,true),caption:f.name+' kelime ailesi'})]
+ return [section('Kökün geçmişi','<div class="latin-inline"><b>'+esc(f.rootForms)+'</b></div>'+paragraphs(f.story)+englishReveal(f.storyEn,false)+sourceLink(f.source)+familyExplore(f),[],{art:treePanel(f),caption:'İncelemek istediğin kelimeye dokun.'})]
 }
 function flowArt(w){
  const nodes={
@@ -348,6 +436,7 @@ function renderLesson(f,w,lifeOnly=false){
  $('stopAudio').onclick=()=>{stop();setStatus('')};
  $('prev').onclick=()=>jumpStep(Math.max(0,active-1));
  $('next').onclick=()=>{if(active===lessonSteps.length-1){if(next){if(w)markDone(f,w);location.hash=next.href}else location.hash='#/library';return}jumpStep(active+1)};
+ if(!w&&!lifeOnly)wireTree(f);
  const menu=$('wordMenu');
  const bar=document.querySelector('.family-bar');
  if(bar && w)bar.parentElement.style.setProperty('--bar-h',bar.offsetHeight+'px');

@@ -510,3 +510,13 @@ html body .story-step .reading p{color:var(--ink);font-size:17px;line-height:1.8
 .story-shell #steps{scroll-margin-top:calc(150px + var(--bar-h,60px))}
 @media(max-width:900px){.story-shell #steps{scroll-margin-top:calc(95px + var(--bar-h,60px))}}
 @media(max-width:540px){.story-shell #steps{scroll-margin-top:calc(133px + var(--bar-h,60px))}}
+
+.woodland{display:block;width:100%;height:auto;aspect-ratio:600/430}
+.woodland a{cursor:pointer}
+.woodland a:is(:hover,:focus) rect{fill:#e1efc6;stroke:#f5d88f;stroke-width:4}
+.tree-panel{overflow:hidden;border-radius:18px;background:#244639;color:#fffbed}
+.tree-pager{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #fffcde38;padding:5px 12px}
+.tree-pager button{border:1px solid #effad24a;border-radius:50%;background:#ffffff0b;color:#fffbed;font:22px/1 system-ui;cursor:pointer;width:44px;height:44px}
+.tree-pager button:is(:hover,:focus-visible){background:#ffffff26}
+#treeCount{font:600 13px/1.3 system-ui;color:#edf3da;text-align:center}
+@media(max-width:620px){.scene-figure:has(.tree-panel){padding:6px 6px 0}.tree-pager{padding:4px 8px}}
