@@ -24,9 +24,9 @@ for(const f of data){
  ctx.location.hash='#/root/'+f.id;vm.runInContext('render()',ctx);assert.ok(get('app').innerHTML.includes(f.rootForms));assert.ok(get('app').innerHTML.includes('İngilizce metni göster'));
  for(const w of [...f.words,...f.extra]){
   ctx.location.hash='#/root/'+f.id+'/'+w.id;vm.runInContext('render()',ctx);assert.equal(count(),1);assert.equal(doc.querySelectorAll('.step').length,6);assert.ok(get('app').innerHTML.includes('İngilizce metni göster'));assert.equal(get('translateNotes'),null);
-  for(let i=0;i<4;i++)get('next').onclick();assert.equal(get('step-4').hidden,false);get('notes').value='Kendi notum '+w.word;get('notes').oninput();assert.equal(get('mode'),null);assert.equal(count(),1);vm.runInContext('render()',ctx);assert.equal(get('notes').value,'Kendi notum '+w.word);assert.equal(get('step-4').hidden,false);pages++;
+  for(let i=0;i<5;i++)get('next').onclick();assert.equal(get('step-5').hidden,false);get('notes').value='Kendi notum '+w.word;get('notes').oninput();assert.equal(get('mode'),null);assert.equal(count(),1);vm.runInContext('render()',ctx);assert.equal(get('notes').value,'Kendi notum '+w.word);assert.equal(get('step-5').hidden,false);pages++;
  }
- ctx.location.hash='#/root/'+f.id+'/review';vm.runInContext('render()',ctx);assert.equal(doc.querySelectorAll('.step').length,4);
+ ctx.location.hash='#/root/'+f.id+'/review';vm.runInContext('render()',ctx);assert.equal(doc.querySelectorAll('.step').length,1);
  ctx.location.hash='#/root/'+f.id+'/explore';vm.runInContext('render()',ctx);assert.ok(get('app').innerHTML.includes('Aileyi keşfet'));assert.ok(get('app').innerHTML.includes(f.extra[0].word))
 }
 for(const hash of ['#/','#/library','#/connections']){ctx.location.hash=hash;vm.runInContext('render()',ctx);assert.ok(get('app').innerHTML.length>200)}
@@ -40,10 +40,10 @@ vm.runInContext("applySession('https://sample.workers.dev/translate',{authentica
 route('perspective');assert.ok(get('translateNotes'));assert.ok(get('translationOutput'));
 assert.ok(stored.get('wordroots-v2:private-translation-v1').includes('wr1.mock'));
 vm.runInContext('disconnectPrivate()',ctx);assert.equal(get('translateNotes'),null);assert.equal(JSON.parse(stored.get('wordroots-v2:private-translation-v1')),null);
-console.log('PASS:',pages,'word routes, 5 roots/explore/review, chapter memory, saved notes, theme and search, connections.');
+console.log('PASS:',pages,'word routes, 5 roots/explore/readings, chapter memory, saved notes, theme and search, connections.');
 
 let tested=0;
-for(const f of data)for(const w of f.words){
+for(const f of data)for(const w of [...f.words,...f.extra]){
  ctx.location.hash='#/root/'+f.id+'/'+w.id;vm.runInContext('render()',ctx);
  const opts=doc.querySelectorAll('.pick');assert.equal(opts.length,2);
  for(const option of opts){option.onclick();assert.ok(get('why').innerHTML.includes('spoken'));assert.ok(!get('why').innerHTML.includes('___'))}
@@ -51,22 +51,32 @@ for(const f of data)for(const w of f.words){
 }
 console.log('PASS:',tested,'context comparisons and both feedback paths');
 
-let stories=0;
+ctx.window.history={replaceState(a,b,s){ctx.location.hash=s}};
 for(const f of data){
- const words=[...f.words,...f.extra];
- for(const w of words)for(const field of ['patterns','examples']){
- const vals=w[field].map(x=>x[0].toLowerCase().replace(/[.!?]+$/,''));
- assert.ok(new Set(vals).size>=6,w.id+' '+field);
+ const path='#/root/'+f.id;
+ assert(f.readings.length>=6);
+ for(const r of f.readings){assert.equal(r.length,3);assert.ok(r[2].length>50);assert.ok(r[1].match(/[.!?]/g).length>=5)}
+ for(const end of ['/life','/review','/review/life']){
+  ctx.location.hash=path+end;vm.runInContext('render()',ctx);
+  assert.equal(ctx.location.hash,path+'/life');assert.equal(doc.querySelectorAll('.listen').length,6);
+  assert(!get('app').innerHTML.includes('Aile özeti'));
+  assert(get('app').innerHTML.includes('Türkçesini göster'));
  }
- assert.ok(f.readings.length>=5);
- assert.ok(f.readings.reduce((n,r)=>n+(r[1].match(/[.!?]/g)||[]).length,0)>=20);
- ctx.location.hash='#/root/'+f.id+'/review';vm.runInContext('render()',ctx);
- assert.equal(doc.querySelectorAll('.review-item').length,words.length);
- assert.equal(doc.querySelectorAll('.listen').length,f.readings.length);
- assert.ok(!get('app').innerHTML.includes('Tüm bağlantıları gör'));
- assert.ok(get('app').innerHTML.includes('<mark>'));
- vm.runInContext('jumpStep(2)',ctx);assert.equal(get('step-2').hidden,false);
- assert.ok(get('app').innerHTML.includes('Türkçesini göster'));
- for(const r of f.readings){assert.equal(r.length,3);assert.ok(r[2].length>50);stories++}
+ for(const w of [...f.words,...f.extra]){
+  ctx.location.hash=path+'/'+w.id;
+  vm.runInContext('render();jumpStep(4)',ctx);
+  assert(!get('step-4').hidden);
+  for(const [field,min] of [['patterns',6],['examples',8]]){
+   assert(new Set(w[field].map(x=>x[0].toLowerCase().replace(/[.!?]+$/,''))).size>=min,w.id+' '+field);
+  }
+  assert.equal(doc.querySelectorAll('.example-card').length,w.examples.length);
+  const html=get('app').innerHTML;
+  assert(!/Bağlantılı kelimeler|Aile özeti|>Özet<|Kökler arası bağlantılar/.test(html));
+  assert.equal(doc.querySelectorAll('.listen').length,6);
+  const first=vm.runInContext('lessonSteps[4].html',ctx).split('</article>')[0];
+  assert(first.toLowerCase().includes('<mark>'+w.id),w.id);
+  get('next').onclick();assert(!get('step-5').hidden);assert.equal(get('notes').value,'Kendi notum '+w.word)
+ }
+ assert.equal(get('nextStory'),null);
 }
-console.log('PASS:',stories,'bilingual readings, all summaries, minimum 6 patterns and 6 examples per word.');
+console.log('PASS 91 readings in context, 5 final words, old links, notes');
