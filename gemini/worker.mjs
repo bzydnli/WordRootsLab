@@ -20,7 +20,7 @@ async function verify(token,secret){
  return await crypto.subtle.verify('HMAC',await signingKey(secret),bytes(m[3]),enc.encode(token.slice(0,-65)))?Number(m[1]):false;
 }
 export default {async fetch(req,env){
- if(req.headers.get('Origin')!==ORIGIN)return out({error:'Bu bağlantı WordRoots Lab için ayrılmıştır.'},403);
+ if(req.headers.get('Origin')!==ORIGIN)return out({error:'Bu bağlantı WordRoots için ayrılmıştır.'},403);
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  if(req.method!=='POST'||new URL(req.url).pathname!=='/translate')return out({error:'Geçersiz istek.'},405);
  if(!env.GEMINI_API_KEY||!env.WORDROOTS_ACCESS_TOKEN||env.WORDROOTS_ACCESS_TOKEN.length<24)return out({error:'Çeviri sunucusu henüz yapılandırılmadı.'},503);
