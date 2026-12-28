@@ -41,3 +41,12 @@ route('perspective');assert.ok(get('translateNotes'));assert.ok(get('translation
 assert.ok(stored.get('wordroots-v2:private-translation-v1').includes('wr1.mock'));
 vm.runInContext('disconnectPrivate()',ctx);assert.equal(get('translateNotes'),null);assert.equal(JSON.parse(stored.get('wordroots-v2:private-translation-v1')),null);
 console.log('PASS:',pages,'word routes, 5 roots/explore/review, all-text, saved notes, theme and search, connections.');
+
+let tested=0;
+for(const f of data)for(const w of f.words){
+ ctx.location.hash='#/root/'+f.id+'/'+w.id;vm.runInContext('render()',ctx);
+ const opts=doc.querySelectorAll('.pick');assert.equal(opts.length,2);
+ for(const option of opts){option.onclick();assert.ok(get('why').innerHTML.includes('spoken'));assert.ok(!get('why').innerHTML.includes('___'))}
+ tested++;
+}
+console.log('PASS:',tested,'context comparisons and both feedback paths');

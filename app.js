@@ -18,8 +18,223 @@ function map(f,links=false){
  const ps=f.words.map((w,i)=>{let a=-Math.PI/2+2*Math.PI*i/n;return {w,x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a)}});
  return '<svg class="root-map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(f.name+' kelime ailesi')+'"><ellipse class="orbit" cx="310" cy="195" rx="224" ry="138"/><ellipse class="orbit" cx="310" cy="195" rx="154" ry="100"/>'+ps.map(p=>'<line class="map-line" x1="310" y1="195" x2="'+p.x+'" y2="'+p.y+'"/>').join('')+'<circle class="center" cx="310" cy="195" r="77"/><text class="center-title" style="font-size:'+(f.name.length>14?14:f.name.length>9?17:21)+'px" x="310" y="190" text-anchor="middle">'+esc(f.name)+'</text><text class="center-meaning" x="310" y="214" text-anchor="middle">'+esc(f.meaning.split(',')[0])+'</text>'+ps.map(p=>{const core='<rect x="'+(p.x-88)+'" y="'+(p.y-29)+'" width="176" height="58" rx="14"/><text x="'+p.x+'" y="'+(p.y-3)+'" text-anchor="middle">'+esc(p.w.word)+'</text><text class="direction" x="'+p.x+'" y="'+(p.y+15)+'" text-anchor="middle">'+esc(p.w.id==='respect'?'Saygı, dikkate alma':p.w.id==='suspect'?'Şüphe, tahmin':p.w.id==='prospect'?'Gelecek olanakları':p.w.direction)+'</text>';return links?'<a class="node" data-theme="'+esc(f.id)+'" data-word="'+esc(p.w.id)+'" href="'+route(f,p.w)+'" aria-label="'+esc(p.w.word)+' kelimesine git">'+core+'</a>':'<g class="node" data-theme="'+esc(f.id)+'" data-word="'+esc(p.w.id)+'">'+core+'</g>'}).join('')+'</svg>';
 }
-function card(f){let count=doneCount(f);return '<a class="root-card" data-family="'+esc(f.id)+'" href="'+route(f)+'"><span class="family-icon" aria-hidden="true">'+esc(f.icon||"◉")+'</span><span class="label">LATİNCE · KELİME AİLESİ</span><h3>'+esc(f.name)+'</h3><p>'+esc(f.meaning)+'</p><div class="chips">'+f.words.map(w=>'<span class="chip" data-theme="'+esc(w.id)+'">'+esc(w.word)+'</span>').join('')+'</div><div class="track"><div class="fill" style="width:'+(100*count/f.words.length)+'%"></div></div><div class="bottom"><span>'+f.words.length+' kelime · '+count+' öğrenildi</span><span>Keşfet ↗</span></div></a>'}
-function renderHome(){const f=families[0],count=families.reduce((a,b)=>a+b.words.length,0);$('app').innerHTML='<section class="hero wrap"><div><span class="label">ETİMOLOJİ · KELİME KÖKLERİ</span><h1>Kelimeleri<br>ezberleme.<br><em>Köklerini keşfet.</em></h1><p>Kelimelerin kökenlerini, tarihsel anlam gelişimlerini ve günümüz İngilizcesindeki kullanımlarını keşfet.</p><div class="hero-actions"><a class="primary" href="#/library">Kökleri keşfet</a>'+(last&&last.startsWith('#/root/')?'<a class="outline" href="'+esc(last)+'">Kaldığın yerden devam et</a>':'<a class="outline" href="'+route(f)+'">Kökü keşfet</a>')+'<span class="micro">'+families.length+' kök ailesi · '+count+' ana kelime</span></div></div><div class="hero-map">'+map(f,true)+'<div class="map-caption">Bir kök. Birbirine bağlı kelimeler. Farklı düşünceler.</div></div></section><section class="section wrap"><div class="section-head"><div><span class="label">KÖK KÜTÜPHANESİ</span><h2>Kelime ailelerini keşfet</h2><p>Ortak kökleri ve farklı anlamları birlikte keşfet.</p></div><a class="outline" href="#/library">Tüm kökler</a></div><div class="root-grid">'+families.map(card).join('')+'</div><a class="outline explore-link" href="#/connections">Kökler arası bağlantıları keşfet</a></section>'}
+const contexts={
+ "perspective": [
+  "Başkasının bakış açısını anlamak için hangi kelimeyi seçersin?",
+  "Try to see it from her ___.",
+  "perspective",
+  "aspect",
+  "Perspective, duruma kimin gözünden baktığını anlatır. Aspect ise konunun bir yönüdür. The financial aspect dediğinde konunun mali yönünden söz edersin."
+ ],
+ "respect": [
+  "Kararına katılmasam da ona saygı duyuyorum.",
+  "I ___ your decision, even though I disagree.",
+  "respect",
+  "approve of",
+  "Respect burada karşındakinin karar verme hakkını kabul etmektir. Approve of ise kararı doğru bulduğunu söyler. Türkçedeki “saygı duyuyorum” her zaman onay içermez."
+ ],
+ "expect": [
+  "Yarın bir cevap geleceğini düşünüyorum.",
+  "I ___ a reply tomorrow.",
+  "expect",
+  "wait for",
+  "Expect bir öngörü bildirir. I’m waiting for a reply dediğinde ise şu anda cevap bekleme sürecinde olduğunu anlatırsın."
+ ],
+ "suspect": [
+  "Henüz kanıtım yok ama sorunun kabloda olduğunu sanıyorum.",
+  "I ___ the cable is faulty.",
+  "suspect",
+  "doubt",
+  "Suspect, arızanın kabloda olabileceğini düşündüğünü anlatır. I doubt the cable is faulty dersen bu ihtimali düşük bulmuş olursun."
+ ],
+ "prospect": [
+  "Yurt dışında çalışma ihtimali beni heyecanlandırıyor.",
+  "I’m excited about the ___ of working abroad.",
+  "prospect",
+  "perspective",
+  "Prospect gelecekte gerçekleşebilecek bir durumu anlatır. My perspective on working abroad ise bu konudaki bakış açımdır."
+ ],
+ "tendency": [
+  "Fazla düşünmeye eğilimim var.",
+  "I have a ___ to overthink things.",
+  "tendency",
+  "decision",
+  "Tendency tekrar eden bir davranış eğilimini anlatır. Bilinçli bir karar için I made a decision to… kullanılır."
+ ],
+ "intend": [
+  "Bugün işi bitirmeye niyetliyim.",
+  "I ___ to finish the work today.",
+  "intend",
+  "pretend",
+  "Intend to bir niyet bildirir. Pretend to ise bir şeyi yapıyormuş gibi davranmaktır. I pretended to be busy, “Meşgulmüş gibi yaptım” demektir."
+ ],
+ "pretend": [
+  "Cevabı biliyormuş gibi yaptı.",
+  "She ___ to know the answer.",
+  "pretended",
+  "intended",
+  "Pretended to know, gerçekte bilmediği hâlde biliyormuş gibi davrandığını anlatır. Intended to do something, yapmayı planladığı bir eylemi bildirir."
+ ],
+ "extend": [
+  "Teslim süresini iki gün uzatabilir miyiz?",
+  "Could we ___ the deadline by two days?",
+  "extend",
+  "expand",
+  "Extend, zaman sınırını ileri taşır. Expand the scope dediğinde ise sürenin değil, işin kapsamının genişlediğini anlatırsın."
+ ],
+ "attend": [
+  "Toplantıya katılabilecek misin?",
+  "Can you ___ the meeting?",
+  "attend",
+  "attend to",
+  "Attend the meeting toplantıda bulunmaktır. Attend to a request ise bir taleple ilgilenmektir. Küçük bir to, fiilin işlevini değiştirir."
+ ],
+ "attract": [
+  "Yeni tasarım müşterilerin ilgisini çekti.",
+  "The new design ___ customers’ attention.",
+  "attracted",
+  "distracted",
+  "Attract attention dikkati bir şeye çeker. Distract someone from something ise kişinin dikkatini yaptığı işten uzaklaştırır."
+ ],
+ "distract": [
+  "Bildirimler beni işimden alıkoyuyor.",
+  "Notifications ___ me from my work.",
+  "distract",
+  "attract",
+  "Distract me from work odağımın işten uzaklaştığını anlatır. Attract me to something ise bir şeyi bana çekici kılar."
+ ],
+ "extract": [
+  "Raporlardan tarihleri ayıklamamız gerekiyor.",
+  "We need to ___ the dates from the reports.",
+  "extract",
+  "subtract",
+  "Extract, bir bütünün içinden aranan veriyi seçip almaktır. Subtract bir sayıdan başka bir sayıyı çıkarmaktır."
+ ],
+ "abstract": [
+  "Somut bir örnek olmadan bu fikir fazla soyut kalıyor.",
+  "Without a concrete example, the idea feels too ___.",
+  "abstract",
+  "specific",
+  "Abstract, kavram düzeyinde kalmayı anlatır. Specific belirli ve ayrıntılı demektir. Bir makalenin başında isim olarak gördüğün abstract ise özettir."
+ ],
+ "contract": [
+  "Metal soğudukça büzüldü.",
+  "The metal ___ as it cooled.",
+  "contracted",
+  "expanded",
+  "Contract burada hacmin küçülmesini anlatan bir fiil. Expand ters yöndeki değişimdir. Sign a contract kalıbında ise contract, sözleşme anlamında isimdir."
+ ],
+ "convert": [
+  "Dosyayı PDF biçimine dönüştür.",
+  "___ the file to PDF.",
+  "Convert",
+  "Reverse",
+  "Convert bir biçimden başka bir biçime geçiştir. Reverse the order ise sıralamayı tersine çevirmektir."
+ ],
+ "reverse": [
+  "Listenin sırasını tersine çevir.",
+  "___ the order of the list.",
+  "Reverse",
+  "Revert",
+  "Reverse sıralamanın yönünü değiştirir. Revert to the previous version önceki sürüme geri dönmeyi anlatır."
+ ],
+ "diverse": [
+  "Ekipte birbirinden farklı geçmişlere sahip insanlar var.",
+  "The team includes people from ___ backgrounds.",
+  "diverse",
+  "versatile",
+  "Diverse bir grup içindeki çeşitliliği vurgular. Versatile ise bir kişinin ya da aracın farklı işleri yapabilmesini anlatır."
+ ],
+ "versatile": [
+  "Tek bir aleti birçok farklı işte kullanabiliyorum.",
+  "This is a very ___ tool.",
+  "versatile",
+  "diverse",
+  "Bir aracın çok işe yaraması versatile ile anlatılır. A diverse set of tools ise birbirinden farklı araçlardan oluşan bir takımdır."
+ ],
+ "introvert": [
+  "İçe dönüğüm ama utangaç değilim.",
+  "I’m an ___, but I’m not shy.",
+  "introvert",
+  "extrovert",
+  "Introvert içe dönük bir kişiyi anlatır. Shy sosyal ortamlarda çekingen hissetmekle ilgilidir. Bu iki özellik birbirinden bağımsız olabilir."
+ ],
+ "position": [
+  "Bu konudaki tutumun nedir?",
+  "What’s your ___ on this issue?",
+  "position",
+  "location",
+  "Position fiziksel bir konumu da düşünsel bir duruşu da anlatabilir. Location bir şeyin bulunduğu yeri belirtir."
+ ],
+ "postpone": [
+  "Görüşmeyi iptal etmedik, cuma gününe erteledik.",
+  "We ___ the interview until Friday.",
+  "postponed",
+  "cancelled",
+  "Postpone olayın daha sonra gerçekleşeceğini belirtir. Cancelled ise planın iptal edildiğini söyler. Yeni tarih vermek zorunda değilsin."
+ ],
+ "component": [
+  "Sensör, sistemin temel bir parçasıdır.",
+  "The sensor is a key ___ of the system.",
+  "component",
+  "composition",
+  "Component bütünü oluşturan tek bir parçadır. Composition ise bütünün hangi parçalardan oluştuğunu anlatır."
+ ],
+ "opposition": [
+  "Öneri ciddi bir karşı çıkışla karşılaştı.",
+  "The proposal faced strong ___.",
+  "opposition",
+  "contrast",
+  "Opposition bir fikre ya da karara karşı çıkmayı anlatır. Contrast ise iki şeyin arasındaki belirgin farktır."
+ ],
+ "disposition": [
+  "Sakin bir mizacı var.",
+  "She has a calm ___.",
+  "disposition",
+  "position",
+  "Disposition burada bir kişinin genel huyunu anlatır. A calm mood geçici bir ruh hâli olabilir. Position ise konum, görev veya tutum anlamına gelir."
+ ]
+};
+function usage(w){
+ const item=contexts[w.id];
+ if(!item)return '';
+ const [tr,s,a,b,note]=item;
+ const opts=[a,b];if(w.id.charCodeAt(1)%2)opts.reverse();
+ return '<aside class="usage"><small>BAĞLAMDA DENE</small><p>'+esc(tr)+'</p><strong lang="en">'+esc(s)+'</strong><div>'+opts.map(t=>'<button type="button" class="pick" data-answer="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><div id="why" role="status"></div></aside>'
+}
+function wireUsage(w){
+ if(!contexts[w.id])return;
+ const [,s,a,,note]=contexts[w.id];
+ document.querySelectorAll('.pick').forEach(btn=>btn.onclick=()=>{
+ const ok=btn.dataset.answer===a,full=s.replace('___',a);
+ document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ $('why').innerHTML='<b>'+(ok?'Doğru seçim.':'Bu anlam için “'+esc(a)+'” daha uygun.')+'</b><p>'+esc(note)+'</p><div class="spoken">'+esc(full)+soundButton(full)+'</div>';bindAudio()
+ })
+}
+const motifs=[
+ '<path d="M5 32Q32 0 59 32Q32 64 5 32Z"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="4" fill="currentColor"/>',
+ '<path d="M8 12V52M56 12V52M8 32Q16 6 24 32T40 32T56 32M13 12H51M18 7L13 12L18 17M46 7L51 12L46 17"/>',
+ '<path d="M8 20H27L21 14M27 20L21 26M56 44H37L43 38M37 44L43 50"/><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="4"/>',
+ '<path d="M10 31A22 22 0 0 1 51 21L51 10M51 21H40M54 33A22 22 0 0 1 13 43V54M13 43H24"/><path d="M24 32L32 24L40 32L32 40Z"/>',
+ '<path d="M6 22L32 8L58 22L32 36ZM6 32L32 46L58 32M6 42L32 56L58 42"/>'
+];
+function familyTile(f,i){
+ const n=doneCount(f);
+ return '<a class="tile tone'+i+'" href="'+route(f)+'"><div class="tile-top"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+motifs[i%5]+'</svg><span>0'+(i+1)+' / '+allWords(f).length+' kelime</span><b>↗</b></div><h3>'+esc(f.name)+'</h3><p>'+esc(f.meaning)+'</p><div class="samples">'+f.words.slice(0,3).map(w=>esc(w.word)).join(' · ')+'</div><div class="meter">'+f.words.map(w=>'<i class="'+(done(f,w)?'read':'')+'"></i>').join('')+'</div><small>'+n+' / '+f.words.length+' ana kelime tamamlandı</small></a>'
+}
+function arbor(f){
+ const ends=[[302,65],[116,139],[478,146],[110,302],[489,304]];
+ const stems=['M302 213 Q326 146 302 65','M302 213 C247 185 230 118 116 139','M302 213 C352 180 380 116 478 146','M302 213 Q213 308 110 302','M302 213 Q368 302 489 304'];
+ let leaves='';
+ for(const [x,y,a,s] of [[217,155,-84,.95],[248,179,-150,.75],[320,130,-25,1],[303,119,-154,.72],[377,157,-74,.8],[405,146,-26,.9],[423,144,45,.75],[166,140,-128,.75],[187,140,64,.84],[202,285,-112,1],[174,294,142,.84],[234,266,82,.72],[360,267,114,.91],[390,282,-58,.92],[426,295,45,.82],[311,333,-42,.94],[297,360,-142,.8]]){
+ leaves+='<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"><path d="M0 0Q20 -24 58 0Q32 22 0 0" fill="'+(x%2?'#7ac7aa':'#d8dc8a')+'"/><path d="M0 0H52M16 0L27 -8M25 0L36 7M33 0L41 -5" stroke="#23594f" fill="none"/></g>'
+ }
+ return '<svg class="arbor" viewBox="0 0 600 410" role="group" aria-label="Etkileşimli kelime ağacı"><g fill="none" stroke="#dbebca" opacity=".2"><circle cx="302" cy="214" r="176" stroke-dasharray="2 6"/><ellipse cx="302" cy="214" rx="271" ry="126"/><circle cx="302" cy="214" r="114"/></g><g stroke="#b9d8aa" stroke-width="2.6" fill="none"><path d="M295 404C278 342 331 291 302 213"/>'+stems.map(d=>'<path d="'+d+'"/>').join('')+'</g>'+leaves+[[74,213],[513,227],[183,71],[437,354],[265,324],[386,79]].map(([x,y])=>'<path transform="translate('+x+' '+y+')" fill="#f2b967" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9"/>').join('')+'<a href="'+route(f)+'"><circle cx="302" cy="213" r="63" fill="#f9c57e"/><circle cx="302" cy="213" r="57" fill="none" stroke="#936338"/><text x="302" y="212" font-size="26" fill="#153c35" font-weight="bold">SPECT</text><text x="302" y="235" font-size="17" fill="#153c35">bakmak</text></a>'+f.words.map((w,i)=>'<a href="'+route(f,w)+'" transform="translate('+ends[i].join(' ')+')"><rect x="-84" y="-24" width="168" height="48" rx="24" fill="#fff9e9"/><text y="7" font-size="22" fill="#153c35">'+esc(w.word)+'</text></a>').join('')+'</svg>'
+}
+function renderHome(){
+ const f=families.find(x=>x.id==='spec-spect'),resume=last&&last.startsWith('#/root/');
+ $('app').innerHTML='<section class="wrap opening"><div class="intro"><span class="folio">İNGİLİZCE KELİME ATLASI</span><h1>Kelimelerin<br><em>köklerine in.</em></h1><p>“Bakmak” ile “saygı duymak” arasında nasıl bir bağ var? <i>Respect</i> ile <i>perspective</i> kelimelerinin ortak kökten nasıl farklılaştığını keşfet.</p><div class="start"><a href="'+esc(resume?last:route(f))+'">'+(resume?'Kaldığın yerden devam et':'SPECT ile başla')+' <span>→</span></a><a href="#/library">Kütüphaneyi aç</a></div></div><div class="plate">'+arbor(f)+'</div></section><section class="wrap collection"><div><h2>Kelime aileleri</h2><span>'+families.length+' kök ailesi · '+families.reduce((n,r)=>n+allWords(r).length,0)+' kelime</span></div><div class="tiles">'+families.map(familyTile).join('')+'</div></section>'
+}
 const searchNormalize=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const searchMatches=(tokens,values)=>{const haystack=searchNormalize(values.flat(Infinity).filter(v=>v!=null).join(' '));return tokens.every(t=>haystack.includes(t))};
 function searchLibrary(query){
@@ -34,13 +249,13 @@ function searchLibrary(query){
 function wordResult(f,w){return '<a class="word-result" data-theme="'+esc(w.id)+'" data-family="'+esc(f.id)+'" href="'+route(f,w)+'"><div class="result-symbol" aria-hidden="true">'+esc(w.word.charAt(0))+'</div><div><span class="result-family">'+esc(f.name)+'</span><h3>'+esc(w.word)+'</h3><p>'+esc(w.direction)+'</p></div><span class="result-arrow" aria-hidden="true">↗</span></a>'}
 function renderLibrary(){
  const total=families.reduce((n,f)=>n+allWords(f).length,0);
- $('app').innerHTML='<section class="wrap library-head"><span class="label">KÖK KÜTÜPHANESİ</span><h1>Bir kökten yüzlerce bağlantıya.</h1><p>Öğrenmek istediğin bir kök veya kelimeyi seç.</p><div class="search-wrap"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input type="search" id="search" class="search" placeholder="Kök, kelime veya anlam ara..." aria-label="Kök veya kelime ara" autocomplete="off" spellcheck="false"><button class="search-clear" id="clearSearch" aria-label="Aramayı temizle" hidden>×</button></div><div class="search-status" id="searchStatus" role="status" aria-live="polite"></div></section><section class="wrap section library-results"><div id="rootGrid" class="search-results"></div></section>';
+ $('app').innerHTML='<section class="wrap library-head"><span class="label">KÖK KÜTÜPHANESİ</span><h1>Kökler ve kelimeler</h1><p>İngilizce bir kelime, Türkçe bir anlam veya Latince bir kök ara.</p><div class="search-wrap"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input type="search" id="search" class="search" placeholder="Kök, kelime veya anlam ara..." aria-label="Kök veya kelime ara" autocomplete="off" spellcheck="false"><button class="search-clear" id="clearSearch" aria-label="Aramayı temizle" hidden>×</button></div><div class="search-status" id="searchStatus" role="status" aria-live="polite"></div></section><section class="wrap section library-results"><div id="rootGrid" class="search-results"></div></section>';
  const input=$('search'),clear=$('clearSearch');
  const update=()=>{const query=input.value.trim(),result=searchLibrary(query);clear.hidden=!query;
- if(!query){$('searchStatus').textContent=families.length+' kök ailesi · '+total+' kelime';$('rootGrid').innerHTML='<div class="root-grid">'+result.roots.map(card).join('')+'</div>';return}
+ if(!query){$('searchStatus').textContent=families.length+' kök ailesi · '+total+' kelime';$('rootGrid').innerHTML='<div class="tiles">'+result.roots.map(familyTile).join('')+'</div>';return}
  const count=result.roots.length+result.words.length;
  $('searchStatus').textContent=count?count+' sonuç bulundu':'Sonuç bulunamadı';
- $('rootGrid').innerHTML=count?(result.words.length?'<h2 class="result-heading">Kelimeler <span>'+result.words.length+'</span></h2><div class="word-results">'+result.words.map(({f,w})=>wordResult(f,w)).join('')+'</div>':'')+(result.roots.length?'<h2 class="result-heading">Kök aileleri <span>'+result.roots.length+'</span></h2><div class="root-grid">'+result.roots.map(card).join('')+'</div>':''):'<div class="empty search-empty"><b>Bu aramayla eşleşen bir kelime bulunamadı.</b><p>Farklı bir kelime, kök veya Türkçe anlam dene.</p></div>';
+ $('rootGrid').innerHTML=count?(result.words.length?'<h2 class="result-heading">Kelimeler <span>'+result.words.length+'</span></h2><div class="word-results">'+result.words.map(({f,w})=>wordResult(f,w)).join('')+'</div>':'')+(result.roots.length?'<h2 class="result-heading">Kök aileleri <span>'+result.roots.length+'</span></h2><div class="tiles">'+result.roots.map(familyTile).join('')+'</div>':''):'<div class="empty search-empty"><b>Bu aramayla eşleşen bir kelime bulunamadı.</b><p>Farklı bir kelime, kök veya Türkçe anlam dene.</p></div>';
  };
  input.oninput=update;input.onsearch=update;clear.onclick=()=>{input.value='';update();input.focus()};update()
 }
@@ -77,9 +292,9 @@ function linkedWords(f,w){const words=allWords(f).filter(x=>x.id!==w.id && (w.re
 function wordSteps(f,w){
  return [
  section('Kelimenin gelişimi',prefixCard(w)+paragraphs(w.origin)+englishReveal(w.originEn,false)+sourceLink(w.source),[],{art:flowArt(w),caption:w.id==='perspective'?'Doğrusal perspektif: nesnelerin görünümü uzaklığa ve bakış noktasına göre değişir.':'Tarihsel anlamdan günümüz anlamlarına'}),
- section('Zihninde oluşturman gereken anlam',paragraphs(w.mind)+englishReveal(w.mindEn)+compareList(w)+formList(w)+rich(w.comparison)+(w.contrast?'<div class="contrast-example">'+paragraph(w.contrast[1])+'<div class="example-en"><strong lang="en">'+esc(w.contrast[0])+'</strong>'+soundButton(w.contrast[0])+'</div></div>':'')+(w.detail?'<div class="detail-block">'+rich(w.detail)+'</div>':''),[]),
+ section('Anlam ve bağlam',paragraphs(w.mind)+englishReveal(w.mindEn)+compareList(w)+formList(w)+rich(w.comparison)+(w.contrast?'<div class="contrast-example">'+paragraph(w.contrast[1])+'<div class="example-en"><strong lang="en">'+esc(w.contrast[0])+'</strong>'+soundButton(w.contrast[0])+'</div></div>':'')+(w.detail?'<div class="detail-block">'+rich(w.detail)+'</div>':''),[]),
  section('Kullanım kalıpları',bilingualList(w.patterns),[]),
- section('Türkçede hangi düşüncelerimizi ifade eder?',exampleList(w.examples)+rich(w.exampleNotes),[],{caption:'Önce Türkçe cümleyi oku, İngilizcesini düşün ve ardından karşılığını aç.'}),
+ section('Cümle içinde kullanım',usage(w)+exampleList(w.examples)+rich(w.exampleNotes),[],{caption:'Önce Türkçe cümleyi oku, İngilizcesini düşün ve ardından karşılığını aç.'}),
  section('Kendi cümlelerini kur',practiceArea(w.prompt),[],{practice:true}),
  section('Bağlantılı kelimeler',linkedWords(f,w),[])
  ];
@@ -111,7 +326,7 @@ function renderLesson(f,w,review=false){
  document.querySelectorAll('.scene-dot').forEach(b=>b.onclick=()=>jumpStep(+b.dataset.i));
  document.querySelectorAll('.chapter-tab').forEach(b=>b.onclick=()=>jumpStep(+b.dataset.i));
  bindAudio();
- if(w){$('pronounce').onclick=()=>preview([en(w.id==='suspect'?'I suspect it.':w.word)]);$('markDone').onclick=()=>markDone(f,w)}
+ if(w){wireUsage(w);$('pronounce').onclick=()=>preview([en(w.id==='suspect'?'I suspect it.':w.word)]);$('markDone').onclick=()=>markDone(f,w)}
  if($('notes')){setupTranslation(f,w,here);$('notes').value=get('note:'+here,'');$('notes').oninput=()=>put('note:'+here,$('notes').value);$('copyNotes').onclick=async()=>{try{await navigator.clipboard.writeText($('notes').value);toast('Cümlelerin kopyalandı.')}catch{$('notes').select();toast('Metin seçildi; kopyalayabilirsin.')}}}
  updateUI();
 }
@@ -131,3 +346,4 @@ $('openSettings').onclick=()=>{stop();voiceList();$('settings').showModal()};
 $('enVoice').onchange=e=>{prefs.en=e.target.value;put('voices',prefs)};$('rate').onchange=e=>{prefs.rate=+e.target.value;put('voices',prefs)};
 $('testEn').onclick=()=>preview([en('Perspective. From my perspective.')]);
 $('settings').addEventListener('close',()=>stop());initTranslation();voiceList();if(synth){synth.addEventListener?.('voiceschanged',voiceList)}window.addEventListener('hashchange',render);window.addEventListener('pagehide',stop);render();
+
